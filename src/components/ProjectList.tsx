@@ -154,6 +154,21 @@ export function ProjectList() {
                 </div>
               </m.article>
             ))}
+
+            {/* Mobile-only 4th tile to keep 2x2 grid symmetrical */}
+            <a
+              href={portfolioData.profile.githubReposUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="secondary-card secondary-more-tile"
+            >
+              <span className="project-plain-meta">GitHub · @azbytex</span>
+              <span className="secondary-title">Lihat semua repositori lainnya</span>
+              <span className="secondary-ext-link">
+                <span>Buka GitHub</span>
+                <ArrowUpRight size={14} aria-hidden="true" />
+              </span>
+            </a>
           </div>
 
           <div className="archive-block">
