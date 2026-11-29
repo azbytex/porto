@@ -151,25 +151,7 @@ export const portfolioData = {
   ] satisfies ProjectItem[],
   otherRepos: [
     {
-      name: 'Coffee Shop POS',
-      tag: 'PHP · Laravel',
-      description: 'Aplikasi kasir untuk pencatatan transaksi penjualan kedai kopi.',
-      url: 'https://github.com/azbytex?tab=repositories',
-    },
-    {
-      name: 'IT Service System',
-      tag: 'PHP · Fullstack',
-      description: 'Manajemen servis perangkat IT, status perbaikan, & faktur otomatis.',
-      url: 'https://github.com/azbytex?tab=repositories',
-    },
-    {
-      name: 'Local News Portal',
-      tag: 'Web Developer',
-      description: 'Portal berita lokal untuk publikasi dan pengelolaan konten berita.',
-      url: 'https://github.com/azbytex?tab=repositories',
-    },
-    {
-      name: 'Education Mesozoic',
+      name: 'Education-Website-Mesozoic',
       tag: 'HTML · Edukasi',
       description: 'Website informasi edukatif bertema era Mesozoikum.',
       url: 'https://github.com/azbytex/Education-Website-Mesozoic',
