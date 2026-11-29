@@ -184,9 +184,24 @@ export const portfolioData = {
     },
   ] satisfies ProjectItem[],
   otherRepos: [
-    { name: 'Education-Website-Mesozoic', url: 'https://github.com/azbytex/Education-Website-Mesozoic' },
-    { name: 'telurasin', url: 'https://github.com/azbytex/telurasin' },
-    { name: 'cherry-update', url: 'https://github.com/azbytex/cherry-update' },
+    {
+      name: 'Education-Website-Mesozoic',
+      tag: 'HTML · Edukasi',
+      description: 'Website informasi edukatif bertema era Mesozoikum.',
+      url: 'https://github.com/azbytex/Education-Website-Mesozoic',
+    },
+    {
+      name: 'telurasin',
+      tag: 'Web · UMKM',
+      description: 'Etalase pemesanan telur asin berbasis web secara online.',
+      url: 'https://github.com/azbytex/telurasin',
+    },
+    {
+      name: 'cherry-update',
+      tag: 'Release · App',
+      description: 'Distribusi rilis pembaruan otomatis dan paket APK Cherry.',
+      url: 'https://github.com/azbytex/cherry-update',
+    },
   ],
   experiences: [
     {

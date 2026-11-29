@@ -2,7 +2,7 @@ import { MouseEvent, ReactNode, useState } from 'react';
 import { m } from 'motion/react';
 import { useMotionPrefs } from './MotionProvider';
 
-/** M6: Section heading revealed per word from mask (60ms stagger) */
+/** M6: Section heading revealed per word from mask (60ms stagger) with real word spaces */
 export function SectionHeading({ id, text }: { id: string; text: string }) {
   const { motionLevel } = useMotionPrefs();
   const words = text.split(' ');
@@ -12,20 +12,23 @@ export function SectionHeading({ id, text }: { id: string; text: string }) {
   return (
     <h2 id={id} className="section-heading">
       {words.map((word, idx) => (
-        <span key={`${word}-${idx}`} className="word-mask">
-          <m.span
-            className="word-inner"
-            initial={canReveal ? { y: '105%' } : false}
-            whileInView={{ y: '0%' }}
-            viewport={{ once: true, margin: '-40px' }}
-            transition={{
-              duration: canReveal ? (isFull ? 0.48 : 0.24) : 0,
-              delay: isFull ? Math.min(idx * 0.06, 0.5) : 0,
-              ease: [0.16, 1, 0.3, 1],
-            }}
-          >
-            {word}
-          </m.span>
+        <span key={`${word}-${idx}`}>
+          {idx > 0 && ' '}
+          <span className="word-mask">
+            <m.span
+              className="word-inner"
+              initial={canReveal ? { y: '105%' } : false}
+              whileInView={{ y: '0%' }}
+              viewport={{ once: true, margin: '-40px' }}
+              transition={{
+                duration: canReveal ? (isFull ? 0.5 : 0.24) : 0,
+                delay: isFull ? Math.min(idx * 0.06, 0.5) : 0,
+                ease: [0.16, 1, 0.3, 1],
+              }}
+            >
+              {word}
+            </m.span>
+          </span>
         </span>
       ))}
     </h2>
@@ -99,4 +102,3 @@ export function MagneticButton({
     </m.button>
   );
 }
-
