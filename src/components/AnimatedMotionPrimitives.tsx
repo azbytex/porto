@@ -14,12 +14,12 @@ export function SectionHeading({ id, text }: { id: string; text: string }) {
           <span className="word-mask">
             <m.span
               className="word-inner"
-              initial={{ y: '105%' }}
+              initial={{ y: '100%' }}
               whileInView={{ y: '0%' }}
-              viewport={{ once: true, margin: '-40px' }}
+              viewport={{ once: true, amount: 0.1 }}
               transition={{
-                duration: 0.5,
-                delay: Math.min(idx * 0.06, 0.5),
+                duration: 0.48,
+                delay: Math.min(idx * 0.05, 0.4),
                 ease: [0.16, 1, 0.3, 1],
               }}
             >
@@ -40,8 +40,8 @@ export function DrawnRule() {
       aria-hidden="true"
       initial={{ scaleX: 0 }}
       whileInView={{ scaleX: 1 }}
-      viewport={{ once: true, margin: '-30px' }}
-      transition={{ duration: 0.6, ease: [0.2, 0, 0, 1] }}
+      viewport={{ once: true, amount: 0.1 }}
+      transition={{ duration: 0.55, ease: [0.2, 0, 0, 1] }}
     />
   );
 }

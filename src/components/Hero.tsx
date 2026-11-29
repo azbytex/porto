@@ -1,4 +1,4 @@
-import { Download } from 'lucide-react';
+import { Download, Github, MapPin } from 'lucide-react';
 import { m } from 'motion/react';
 import { portfolioData } from '../data/portfolio';
 import { ParticleField } from './ParticleField';
@@ -70,8 +70,14 @@ export function Hero() {
               />
             </div>
             <figcaption className="hero-portrait-caption">
-              <span>{portfolioData.profile.location}</span>
-              <span>@{portfolioData.profile.handle}</span>
+              <span className="caption-icon-item">
+                <MapPin size={14} aria-hidden="true" />
+                <span>Bandung, Indonesia</span>
+              </span>
+              <span className="caption-icon-item">
+                <Github size={14} aria-hidden="true" />
+                <span>@{portfolioData.profile.handle}</span>
+              </span>
             </figcaption>
           </m.figure>
         </div>

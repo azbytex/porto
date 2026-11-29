@@ -526,6 +526,12 @@ textarea {
   color: var(--text-muted);
 }
 
+.caption-icon-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
 .hero-pitch {
   margin: 0;
   font-size: clamp(1.125rem, 1.8vw, 1.25rem);
@@ -1258,7 +1264,7 @@ textarea {
   color: var(--text-secondary);
 }
 
-/* Section 4: Kontak (Compact 2-column balanced layout, Plus Jakarta Sans) */
+/* Section 4: Kontak (Symmetrical 2-card grid, icon-based, Plus Jakarta Sans) */
 .contact-section {
   border-top: 1px solid var(--line);
   padding-top: var(--s-16);
@@ -1270,53 +1276,81 @@ textarea {
   display: grid;
   grid-template-columns: 1fr;
   gap: var(--s-6);
-  align-items: start;
+  align-items: stretch;
 }
 
 @media (min-width: 820px) {
   .contact-grid {
-    grid-template-columns: 0.95fr 1.05fr;
-    gap: var(--s-10);
+    grid-template-columns: 1fr 1fr;
+    gap: var(--s-6);
   }
 }
 
-.contact-info-col {
+.contact-info-card {
   display: flex;
   flex-direction: column;
-  gap: var(--s-4);
+  justify-content: space-between;
+  gap: var(--s-6);
+  padding: var(--s-6);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-panel);
+  background-color: var(--surface);
+  transition: background-color 420ms var(--ease-standard), border-color 420ms var(--ease-standard);
 }
 
-.contact-info-col .section-heading {
-  margin-bottom: 0;
+.contact-info-top {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+
+.contact-card-title {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--text);
 }
 
 .contact-lead {
   margin: 0;
   font-family: var(--font-sans);
-  font-size: 1rem;
+  font-size: 0.9375rem;
   line-height: 1.6;
   color: var(--text-secondary);
-  max-width: 44ch;
 }
 
-.contact-direct-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--s-2);
-}
-
-.contact-pill-btn {
+.contact-location {
   display: inline-flex;
   align-items: center;
-  gap: var(--s-2);
-  min-height: 44px;
-  padding: 0 var(--s-4);
-  border: 1px solid var(--line-strong);
-  border-radius: var(--radius-control);
-  background-color: var(--surface);
-  color: var(--text);
+  gap: 7px;
   font-family: var(--font-sans);
   font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.contact-channel-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+}
+
+.contact-channel-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+  min-height: 46px;
+  padding: 0 var(--s-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
   font-weight: 500;
   text-decoration: none;
   cursor: pointer;
@@ -1325,15 +1359,27 @@ textarea {
     transform 160ms var(--ease-out);
 }
 
-.contact-pill-btn:hover {
+.contact-channel-row:hover {
   background-color: var(--surface-hover);
-  border-color: var(--text);
+  border-color: var(--line-strong);
   transform: translateY(-1px);
+}
+
+.channel-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.channel-hint {
+  font-size: 0.8125rem;
+  color: var(--text-muted);
 }
 
 .contact-form-card {
   display: flex;
   flex-direction: column;
+  justify-content: space-between;
   gap: var(--s-4);
   padding: var(--s-6);
   border: 1px solid var(--line);
@@ -1520,6 +1566,7 @@ textarea {
   min-height: 40px;
   display: inline-flex;
   align-items: center;
+  gap: 6px;
 }
 
 .footer-links a:hover {

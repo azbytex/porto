@@ -1,5 +1,14 @@
 import { FormEvent, useState } from 'react';
-import { AlertTriangle, ArrowUpRight, Check, Copy, Mail } from 'lucide-react';
+import {
+  AlertTriangle,
+  ArrowUpRight,
+  Check,
+  Copy,
+  Github,
+  Instagram,
+  Mail,
+  MapPin,
+} from 'lucide-react';
 import { m } from 'motion/react';
 import { portfolioData } from '../data/portfolio';
 import { MagneticButton, SectionHeading } from './AnimatedMotionPrimitives';
@@ -103,46 +112,68 @@ export function ContactSection() {
       aria-labelledby="kontak-heading"
     >
       <div className="container">
+        <SectionHeading id="kontak-heading" text="Hubungi saya." />
+
         <div className="contact-grid">
           <m.div
-            className="contact-info-col"
+            className="contact-info-card"
             initial={{ opacity: 0, y: 14 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-40px' }}
-            transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+            viewport={{ once: true, amount: 0.1 }}
+            transition={{ duration: 0.42, ease: [0.16, 1, 0.3, 1] }}
           >
-            <SectionHeading id="kontak-heading" text="Hubungi saya." />
-            <p className="contact-lead">
-              Terbuka untuk diskusi proyek pengembangan web, aplikasi mobile, maupun kolaborasi teknis.
-            </p>
-
-            <div className="contact-direct-actions">
-              <button type="button" className="contact-pill-btn" onClick={handleCopyEmail}>
-                {copiedEmail ? <Check size={15} aria-hidden="true" /> : <Copy size={15} aria-hidden="true" />}
-                <span>{copiedEmail ? 'Email disalin' : portfolioData.profile.email}</span>
-              </button>
-              <a href={mailtoHref} className="contact-pill-btn">
-                <Mail size={15} aria-hidden="true" />
-                <span>Buka aplikasi email</span>
-              </a>
+            <div className="contact-info-top">
+              <h3 className="contact-card-title">Mari berdiskusi.</h3>
+              <p className="contact-lead">
+                Terbuka untuk diskusi proyek pengembangan web, aplikasi mobile, maupun kolaborasi teknis.
+              </p>
+              <div className="contact-location">
+                <MapPin size={15} aria-hidden="true" />
+                <span>Bandung · Belitung, Indonesia</span>
+              </div>
             </div>
 
-            <div className="contact-links">
+            <div className="contact-channel-list">
+              <button type="button" className="contact-channel-row" onClick={handleCopyEmail}>
+                <span className="channel-left">
+                  {copiedEmail ? <Check size={16} aria-hidden="true" /> : <Copy size={16} aria-hidden="true" />}
+                  <span>{copiedEmail ? 'Email berhasil disalin' : portfolioData.profile.email}</span>
+                </span>
+                <span className="channel-hint">{copiedEmail ? 'Disalin' : 'Salin'}</span>
+              </button>
+
+              <a href={mailtoHref} className="contact-channel-row">
+                <span className="channel-left">
+                  <Mail size={16} aria-hidden="true" />
+                  <span>Buka aplikasi email</span>
+                </span>
+                <ArrowUpRight size={15} aria-hidden="true" />
+              </a>
+
               <a
                 href={portfolioData.profile.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
+                className="contact-channel-row"
               >
-                <span>{portfolioData.profile.githubHandle}</span>
-                <ArrowUpRight size={14} aria-hidden="true" />
+                <span className="channel-left">
+                  <Github size={16} aria-hidden="true" />
+                  <span>{portfolioData.profile.githubHandle}</span>
+                </span>
+                <ArrowUpRight size={15} aria-hidden="true" />
               </a>
+
               <a
                 href={portfolioData.profile.instagramUrl}
                 target="_blank"
                 rel="noopener noreferrer"
+                className="contact-channel-row"
               >
-                <span>{portfolioData.profile.instagramHandle}</span>
-                <ArrowUpRight size={14} aria-hidden="true" />
+                <span className="channel-left">
+                  <Instagram size={16} aria-hidden="true" />
+                  <span>{portfolioData.profile.instagramHandle}</span>
+                </span>
+                <ArrowUpRight size={15} aria-hidden="true" />
               </a>
             </div>
           </m.div>
@@ -153,8 +184,8 @@ export function ContactSection() {
             noValidate
             initial={{ opacity: 0, y: 14 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-40px' }}
-            transition={{ duration: 0.45, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
+            viewport={{ once: true, amount: 0.1 }}
+            transition={{ duration: 0.42, delay: 0.06, ease: [0.16, 1, 0.3, 1] }}
           >
             <div className="field-group">
               <label htmlFor="contact-name">Nama</label>

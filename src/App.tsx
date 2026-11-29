@@ -1,3 +1,4 @@
+import { Github, Instagram, Mail } from 'lucide-react';
 import { portfolioData } from './data/portfolio';
 import { MotionProvider } from './components/MotionProvider';
 import { Navbar } from './components/Navbar';
@@ -34,16 +35,21 @@ function PortfolioShell() {
               target="_blank"
               rel="noopener noreferrer"
             >
-              GitHub
+              <Github size={15} aria-hidden="true" />
+              <span>GitHub</span>
             </a>
             <a
               href={portfolioData.profile.instagramUrl}
               target="_blank"
               rel="noopener noreferrer"
             >
-              Instagram
+              <Instagram size={15} aria-hidden="true" />
+              <span>Instagram</span>
             </a>
-            <a href={`mailto:${portfolioData.profile.email}`}>Email</a>
+            <a href={`mailto:${portfolioData.profile.email}`}>
+              <Mail size={15} aria-hidden="true" />
+              <span>Email</span>
+            </a>
           </div>
         </div>
       </footer>
