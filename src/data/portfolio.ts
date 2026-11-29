@@ -41,57 +41,23 @@ export const portfolioData = {
     handle: 'azbytex',
     university: 'Universitas Komputer Indonesia (UNIKOM)',
     major: 'S1 Sistem Informasi',
-    location: 'Bandung, Indonesia',
+    location: 'Bandung · Belitung, Indonesia',
     pitch:
-      'Mahasiswa S1 Sistem Informasi di UNIKOM Bandung yang membangun aplikasi web, PWA, dan otomasi perangkat lunak.',
-    bio: 'Saya mengerjakan produk dari perancangan antarmuka hingga integrasi data dengan JavaScript, TypeScript, React, Flutter/Dart, PHP/Laravel, Python, dan Kotlin.',
+      'Mahasiswa tingkat pertama S1 Sistem Informasi di UNIKOM Bandung dan pengembang web & mobile yang membangun sistem end-to-end dari basis data hingga antarmuka.',
+    bio: 'Berpengalaman di PHP, Laravel, JavaScript, TypeScript, React, Flutter/Dart, Python, Kotlin, dan Android Studio, termasuk membangun portal berita perusahaan, sistem kasir (POS), serta sistem manajemen servis perangkat IT.',
     bioExtended:
-      'Berpegang pada prinsip "everyone has a chance", saya terbiasa mengubah ide menjadi produk nyata yang bisa langsung dicoba—mulai dari perancangan UI di Figma, pengembangan frontend responsif, sinkronisasi real-time lewat Socket.IO, hingga eksplorasi computer vision dan aplikasi Android native. Di luar perkuliahan, saya aktif merawat berbagai eksperimen dan proyek open-source di GitHub.',
+      'Berbekal latar belakang Rekayasa Perangkat Lunak dari SMK Negeri 1 Tanjung Pandan, pengalaman kerja sebagai Web Developer di CV Putra Jaya Globalindo, serta pengalaman berkompetisi di Lomba Kompetensi Siswa (LKS) Nasional bidang Web Technology, saya terbiasa memecahkan masalah teknis di bawah tekanan dan merancang perangkat lunak yang membantu operasional bisnis berjalan lebih efisien.',
     email: 'azkamv4@gmail.com',
+    phone: '+62 853-7744-6541',
     githubHandle: 'github.com/azbytex',
     githubUrl: 'https://github.com/azbytex',
     githubReposUrl: 'https://github.com/azbytex?tab=repositories',
     instagramHandle: 'instagram.com/zkaraa___',
     instagramUrl: 'https://instagram.com/zkaraa___',
+    cvPath: '/Azka-Marta-Viqar_CV.pdf',
+    cvDownloadName: 'Azka Marta Viqar_CV.pdf',
   },
-  roleOptions: [
-    {
-      id: 'frontend',
-      label: 'Magang Frontend',
-      topProjectIds: ['fotokan', 'slonest'],
-      proofSentence:
-        'Untuk magang frontend: lihat Fotokan (TypeScript, Camera API, Canvas) dan Slonest (PWA dua layar).',
-      messageTemplate:
-        'Halo Azka, saya mencari kandidat Magang Frontend dan tertarik melihat proyek Fotokan serta Slonest.',
-    },
-    {
-      id: 'backend',
-      label: 'Magang Backend',
-      topProjectIds: ['slonest', 'xvoid'],
-      proofSentence:
-        'Untuk magang backend: lihat Slonest (sinkronisasi Socket.IO & YOLOv8n) dan X-Void Hub (platform web Python).',
-      messageTemplate:
-        'Halo Azka, saya mencari kandidat Magang Backend dan ingin berdiskusi tentang Slonest serta X-Void Hub.',
-    },
-    {
-      id: 'fullstack',
-      label: 'Magang Fullstack',
-      topProjectIds: ['slonest', 'xvoid'],
-      proofSentence:
-        'Untuk magang fullstack: lihat Slonest (PWA real-time penuh) dan X-Void Hub (layanan web terpusat).',
-      messageTemplate:
-        'Halo Azka, kami membuka posisi Magang Fullstack dan tertarik pada proyek Slonest serta X-Void Hub.',
-    },
-    {
-      id: 'freelance',
-      label: 'Proyek web',
-      topProjectIds: ['fotokan', 'xvoid'],
-      proofSentence:
-        'Untuk proyek web: lihat Fotokan (aplikasi browser interaktif siap pakai) dan X-Void Hub (portal web aktif).',
-      messageTemplate:
-        'Halo Azka, saya ingin berdiskusi mengenai pembuatan proyek web dan tertarik melihat Fotokan serta X-Void Hub.',
-    },
-  ] satisfies RoleMatchOption[],
+  roleOptions: [] satisfies RoleMatchOption[],
   projects: [
     {
       id: 'slonest',
@@ -101,7 +67,7 @@ export const portfolioData = {
       year: '2026',
       matchesRoles: ['frontend', 'backend', 'fullstack'],
       summary:
-        'Aplikasi PWA dua layar untuk Ibu dan anak (6–12 tahun) yang mengajak anak jeda dari layar menuju eksplorasi dunia nyata.',
+        'Aplikasi PWA dua layar untuk Ibu dan anak (6–12 tahun) yang mengajak anak jeda dari layar menuju eksplorasi dunia nyata lewat Socket.IO, YOLOv8n, cerita AI, dan Buku Kenangan.',
       problem:
         'Membatasi waktu layar anak sering memicu penolakan ketika kontrol terasa sepihak dan tidak memberi kegiatan pengganti.',
       approach:
@@ -123,7 +89,7 @@ export const portfolioData = {
       year: '2026',
       matchesRoles: ['frontend', 'freelance'],
       summary:
-        'Photobooth online di browser untuk foto sendiri atau berdua dari perangkat masing-masing, lalu mengunduh strip foto.',
+        'Photobooth online di browser untuk foto sendiri atau berdua dari perangkat masing-masing, lengkap dengan kamera live, timer, mode cermin, dan unduhan strip foto.',
       problem:
         'Mengambil foto bergaya photobooth bersama teman dari jarak jauh sulit dilakukan tanpa aplikasi tambahan atau studio fisik.',
       approach:
@@ -145,7 +111,7 @@ export const portfolioData = {
       year: '2026',
       matchesRoles: ['backend', 'fullstack', 'freelance'],
       summary:
-        'Web hub resmi dan platform terpusat untuk ekosistem X-Void di bidang intelligence, OSINT, security, dan tooling.',
+        'Web hub resmi dan platform terpusat untuk ekosistem X-Void di bidang intelligence, OSINT, security, dan tooling berbasis Python.',
       problem:
         'Beragam utilitas dan informasi dalam ekosistem X-Void memerlukan satu pintu masuk web yang ringkas dan mudah diakses.',
       approach:
@@ -168,7 +134,7 @@ export const portfolioData = {
       year: '2026',
       matchesRoles: ['fullstack'],
       summary:
-        'Aplikasi Android berbasis Kotlin untuk otomasi pelacakan kamera (Camera Tracking Automation).',
+        'Aplikasi Android berbasis Kotlin untuk otomasi pelacakan kamera (Camera Tracking Automation) secara langsung di perangkat mobile.',
       problem:
         'Pelacakan kamera secara manual sering tidak konsisten ketika kamera perlu mengikuti pergerakan objek secara terus-menerus.',
       approach:
@@ -185,45 +151,47 @@ export const portfolioData = {
   ] satisfies ProjectItem[],
   otherRepos: [
     {
+      name: 'Coffee Shop POS & IT Service System',
+      tag: 'PHP · Laravel',
+      description:
+        'Aplikasi kasir transaksi kedai kopi serta sistem manajemen servis perangkat IT lengkap dengan pelacakan status & cetak faktur otomatis.',
+      url: 'https://github.com/azbytex?tab=repositories',
+    },
+    {
       name: 'Education-Website-Mesozoic',
       tag: 'HTML · Edukasi',
       description: 'Website informasi edukatif bertema era Mesozoikum.',
       url: 'https://github.com/azbytex/Education-Website-Mesozoic',
     },
     {
-      name: 'telurasin',
-      tag: 'Web · UMKM',
-      description: 'Etalase pemesanan telur asin berbasis web secara online.',
+      name: 'telurasin & cherry-update',
+      tag: 'Web & App Release',
+      description:
+        'Etalase pemesanan telur asin online serta distribusi rilis pembaruan otomatis aplikasi Cherry.',
       url: 'https://github.com/azbytex/telurasin',
-    },
-    {
-      name: 'cherry-update',
-      tag: 'Release · App',
-      description: 'Distribusi rilis pembaruan otomatis dan paket APK Cherry.',
-      url: 'https://github.com/azbytex/cherry-update',
     },
   ],
   experiences: [
     {
-      period: 'Aktif Sekarang',
+      period: '2026 — Sekarang',
       role: 'Mahasiswa S1 Sistem Informasi',
-      org: 'Universitas Komputer Indonesia (UNIKOM), Bandung',
+      org: 'Universitas Komputer Indonesia (UNIKOM), Bandung, Jawa Barat',
       description:
-        'Menjalani studi S1 Sistem Informasi dengan fokus pada analisis sistem, perancangan antarmuka, basis data, dan pengembangan perangkat lunak.',
+        'Mahasiswa tingkat pertama Program Studi S1 Sistem Informasi dengan fokus pada rekayasa aplikasi web & mobile, basis data, serta UI/UX.',
     },
     {
-      period: '2022 — Sekarang',
-      role: 'Pengembang Proyek Mandiri (@azbytex)',
-      org: 'GitHub · 9 Repositori Publik',
+      period: 'Nov 2025 — Feb 2026',
+      role: 'Web Developer',
+      org: 'CV Putra Jaya Globalindo, Belitung, Kepulauan Bangka Belitung',
       description:
-        'Membangun dan mempublikasikan proyek web, PWA, serta aplikasi mobile termasuk Slonest, Fotokan PhotoBooth Online, X-Void Hub, dan Vision App.',
+        'Merancang dan membangun portal berita perusahaan, mengikuti pelatihan langsung operasional serta manajemen server, dan mendukung operasional harian bersama pengembangan teknis.',
     },
     {
-      period: 'Berkelanjutan',
-      role: 'Eksplorasi Lintas Platform',
-      org: 'Web, Flutter/Dart, PHP/Laravel, Python',
+      period: '2023 — 2026',
+      role: 'Rekayasa Perangkat Lunak (Nilai Akhir: 85.79)',
+      org: 'SMK Negeri 1 Tanjung Pandan, Belitung · Peserta LKS Nasional Web Technology',
       description:
-        'Memperdalam pengembangan frontend berbasis JavaScript/TypeScript serta aplikasi mobile menggunakan Flutter, Dart, dan Kotlin.',
+        'Menempuh jurusan Rekayasa Perangkat Lunak dan mewakili sekolah pada Lomba Kompetensi Siswa (LKS) Nasional bidang Web Technology; membangun sistem POS kedai kopi, portal berita lokal, dan sistem manajemen servis perangkat IT.',
     },
   ] satisfies ExperienceItem[],
 };

@@ -89,8 +89,8 @@ export function Hero() {
           <DrawnRule />
           <div className="hero-cta-actions">
             <a
-              href="/Azka-Marta-Viqar-Resume.pdf"
-              download="Azka-Marta-Viqar-Resume.pdf"
+              href={portfolioData.profile.cvPath}
+              download={portfolioData.profile.cvDownloadName}
               className="btn-primary"
             >
               <Download size={16} aria-hidden="true" />
