@@ -6,6 +6,7 @@ import { Hero } from './components/Hero';
 import { ProjectList } from './components/ProjectList';
 import { Experience } from './components/Experience';
 import { ContactSection } from './components/ContactSection';
+import { BrandLogo } from './components/BrandLogo';
 
 const motionChoices: { value: MotionLevel; label: string }[] = [
   { value: 'full', label: 'Penuh' },
@@ -42,8 +43,11 @@ function PortfolioShell() {
 
       <footer className="site-footer">
         <div className="container footer-inner">
-          <span>
-            &copy; {new Date().getFullYear()} {portfolioData.profile.name}
+          <span className="footer-brand">
+            <BrandLogo size={22} />
+            <span>
+              &copy; {new Date().getFullYear()} {portfolioData.profile.name}
+            </span>
           </span>
 
           <div

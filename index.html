@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="id" data-motion="full" data-theme="dark">
+<html lang="id" data-motion="full" data-theme="mix">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="color-scheme" content="dark light" />
-    <meta name="theme-color" content="#0A0A0A" media="(prefers-color-scheme: dark)" />
-    <meta name="theme-color" content="#FAFAFA" media="(prefers-color-scheme: light)" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#F3F1EA" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#14181D" media="(prefers-color-scheme: dark)" />
     <title>Azka Marta Viqar — Portofolio</title>
     <meta
       name="description"
@@ -30,11 +30,10 @@
         var root = document.documentElement;
         try {
           var savedTheme = localStorage.getItem('azka-theme');
-          if (savedTheme === 'dark' || savedTheme === 'light') {
+          if (savedTheme === 'mix' || savedTheme === 'light' || savedTheme === 'dark') {
             root.setAttribute('data-theme', savedTheme);
           } else {
-            var sysLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
-            root.setAttribute('data-theme', sysLight ? 'light' : 'dark');
+            root.setAttribute('data-theme', 'mix');
           }
 
           var savedMotion = localStorage.getItem('azka-motion');

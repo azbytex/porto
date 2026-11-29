@@ -3,7 +3,7 @@ import { DrawnRule, SectionHeading } from './AnimatedMotionPrimitives';
 
 export function Experience() {
   return (
-    <section id="jejak" className="dark-section" aria-labelledby="jejak-heading">
+    <section id="jejak" className="band-section" aria-labelledby="jejak-heading">
       <div className="container">
         <SectionHeading id="jejak-heading" text="Pendidikan dan jejak karya." />
 

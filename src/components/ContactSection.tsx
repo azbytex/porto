@@ -108,7 +108,7 @@ export function ContactSection({ prefilledMessage }: ContactSectionProps) {
   return (
     <section
       id="kontak"
-      className="dark-section contact-section"
+      className="band-section contact-section"
       aria-labelledby="kontak-heading"
     >
       <div className="container">

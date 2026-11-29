@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { m, useMotionValueEvent, useScroll } from 'motion/react';
 import { portfolioData } from '../data/portfolio';
-import { useMotionPrefs } from './MotionProvider';
+import { ThemeMode, useMotionPrefs } from './MotionProvider';
+import { BrandLogo } from './BrandLogo';
 
 const navItems = [
   { id: 'proyek', label: 'Proyek', href: '#proyek' },
@@ -9,15 +10,20 @@ const navItems = [
   { id: 'kontak', label: 'Kontak', href: '#kontak' },
 ];
 
+const themeOptions: { value: ThemeMode; label: string }[] = [
+  { value: 'mix', label: 'Mix' },
+  { value: 'light', label: 'Terang' },
+  { value: 'dark', label: 'Gelap' },
+];
+
 export function Navbar() {
-  const { motionLevel, theme, toggleTheme } = useMotionPrefs();
+  const { motionLevel, theme, setThemeMode } = useMotionPrefs();
   const { scrollY } = useScroll();
   const [hidden, setHidden] = useState(false);
   const [activeId, setActiveId] = useState('proyek');
   const [menuOpen, setMenuOpen] = useState(false);
   const lastY = useRef(0);
 
-  // M10: Hide on scroll down, appear on scroll up
   useMotionValueEvent(scrollY, 'change', (latest) => {
     if (menuOpen || motionLevel === 'none') {
       setHidden(false);
@@ -55,12 +61,13 @@ export function Navbar() {
   return (
     <header className={`site-header ${hidden ? 'is-hidden' : ''}`}>
       <div className="container header-inner">
-        <a href="#top" className="site-brand">
-          {portfolioData.profile.handle}
+        <a href="#top" className="site-brand" aria-label="Beranda Azka Marta Viqar">
+          <BrandLogo size={32} />
+          <span className="site-brand-handle">@{portfolioData.profile.handle}</span>
         </a>
 
         <div className="header-right">
-          {/* Desktop 3 inline links + M10 sliding active indicator */}
+          {/* Desktop 3 inline links + M10 sliding indicator */}
           <nav className="nav-inline" aria-label="Navigasi utama">
             {navItems.map((item) => {
               const isActive = activeId === item.id;
@@ -89,12 +96,36 @@ export function Navbar() {
             })}
           </nav>
 
-          {/* M12 Theme toggle */}
-          <button type="button" className="theme-toggle-btn" onClick={toggleTheme}>
-            {theme === 'dark' ? 'Terang' : 'Gelap'}
-          </button>
+          {/* 3-mode Theme Switcher: Mix (default) / Terang / Gelap */}
+          <div className="theme-switch-group" role="group" aria-label="Pilih mode tema">
+            {themeOptions.map((opt) => {
+              const active = theme === opt.value;
+              return (
+                <button
+                  key={opt.value}
+                  type="button"
+                  className="theme-switch-btn"
+                  aria-pressed={active}
+                  onClick={(e) => setThemeMode(opt.value, e)}
+                >
+                  {active && (
+                    <m.span
+                      layoutId="theme-pill-bg"
+                      className="theme-switch-bg"
+                      transition={
+                        motionLevel === 'none'
+                          ? { duration: 0 }
+                          : { type: 'spring', stiffness: 420, damping: 34 }
+                      }
+                    />
+                  )}
+                  <span>{opt.label}</span>
+                </button>
+              );
+            })}
+          </div>
 
-          {/* M10 Mobile menu <-> X */}
+          {/* Mobile menu <-> X */}
           <button
             type="button"
             className="menu-btn"

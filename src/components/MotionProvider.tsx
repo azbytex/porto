@@ -2,13 +2,13 @@ import { createContext, MouseEvent, ReactNode, useContext, useEffect, useState }
 import { domAnimation, LazyMotion, MotionConfig } from 'motion/react';
 
 export type MotionLevel = 'full' | 'lite' | 'none';
-export type ThemeMode = 'dark' | 'light';
+export type ThemeMode = 'mix' | 'light' | 'dark';
 
 interface MotionContextValue {
   motionLevel: MotionLevel;
   setMotionLevel: (level: MotionLevel) => void;
   theme: ThemeMode;
-  toggleTheme: (e: MouseEvent<HTMLButtonElement>) => void;
+  setThemeMode: (mode: ThemeMode, e?: MouseEvent<HTMLButtonElement>) => void;
   supportsFinePointer: boolean;
 }
 
@@ -22,9 +22,10 @@ function readInitialMotion(): MotionLevel {
 }
 
 function readInitialTheme(): ThemeMode {
-  if (typeof document === 'undefined') return 'dark';
+  if (typeof document === 'undefined') return 'mix';
   const attr = document.documentElement.getAttribute('data-theme');
-  return attr === 'light' ? 'light' : 'dark';
+  if (attr === 'light' || attr === 'dark' || attr === 'mix') return attr;
+  return 'mix';
 }
 
 export function MotionProvider({ children }: { children: ReactNode }) {
@@ -111,9 +112,9 @@ export function MotionProvider({ children }: { children: ReactNode }) {
     }
   }
 
-  // M12: Circular View Transition theme toggle
-  function toggleTheme(e: MouseEvent<HTMLButtonElement>) {
-    const nextTheme: ThemeMode = theme === 'dark' ? 'light' : 'dark';
+  // M12: Circular View Transition theme switch across Mix / Terang / Gelap
+  function setThemeMode(nextTheme: ThemeMode, e?: MouseEvent<HTMLButtonElement>) {
+    if (nextTheme === theme) return;
     const apply = () => {
       setTheme(nextTheme);
       try {
@@ -127,7 +128,7 @@ export function MotionProvider({ children }: { children: ReactNode }) {
       startViewTransition?: (cb: () => void) => { ready: Promise<void> };
     };
 
-    if (motionLevel !== 'none' && typeof doc.startViewTransition === 'function') {
+    if (e && motionLevel !== 'none' && typeof doc.startViewTransition === 'function') {
       const rect = e.currentTarget.getBoundingClientRect();
       const x = rect.left + rect.width / 2;
       const y = rect.top + rect.height / 2;
@@ -161,7 +162,7 @@ export function MotionProvider({ children }: { children: ReactNode }) {
 
   return (
     <MotionContext.Provider
-      value={{ motionLevel, setMotionLevel, theme, toggleTheme, supportsFinePointer }}
+      value={{ motionLevel, setMotionLevel, theme, setThemeMode, supportsFinePointer }}
     >
       <LazyMotion features={domAnimation}>
         <MotionConfig reducedMotion={motionLevel === 'none' ? 'always' : 'user'}>

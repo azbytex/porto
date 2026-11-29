@@ -17,7 +17,7 @@ interface Dot {
 
 /**
  * M2: Kanvas partikel ringan (24-40 titik, tanpa garis jaring, tanpa blur).
- * Aktif hanya di bagian Pembuka saat motionLevel === 'full' dan tema gelap.
+ * Menyesuaikan warna titik secara otomatis (terang di mode gelap, gelap di mode putih/mix).
  */
 export function ParticleField({ attractor }: ParticleFieldProps) {
   const { motionLevel, theme, supportsFinePointer } = useMotionPrefs();
@@ -34,12 +34,13 @@ export function ParticleField({ attractor }: ParticleFieldProps) {
   }, [attractor]);
 
   useEffect(() => {
-    if (motionLevel !== 'full' || theme !== 'dark') return;
+    if (motionLevel !== 'full') return;
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
+    const isDarkHero = theme === 'dark';
     let width = 0;
     let height = 0;
     let dpr = 1;
@@ -72,9 +73,9 @@ export function ParticleField({ attractor }: ParticleFieldProps) {
         x: Math.random() * width,
         y: Math.random() * height,
         vx: (Math.random() - 0.5) * 4,
-        vy: -(6 + Math.random() * 8), // 6-14 px/s upward drift
+        vy: -(6 + Math.random() * 8),
         radius: 1 + Math.random(),
-        alpha: 0.1 + Math.random() * 0.25, // 10%-35%
+        alpha: 0.1 + Math.random() * 0.22,
         seed: i * 1.37,
       }));
     }
@@ -141,7 +142,6 @@ export function ParticleField({ attractor }: ParticleFieldProps) {
       const activeAttractor =
         attractorRef.current && now < attractorRef.current.until ? attractorRef.current : null;
 
-      // Group arcs by 3 alpha buckets for minimal draw calls
       const buckets: Dot[][] = [[], [], []];
 
       for (const dot of dots) {
@@ -149,7 +149,6 @@ export function ParticleField({ attractor }: ParticleFieldProps) {
         let ax = noise;
         let ay = scrollVelocity * 0.6;
 
-        // Soft cursor repulsion within 120px
         if (pointer.active) {
           const dx = dot.x - pointer.x;
           const dy = dot.y - pointer.y;
@@ -161,7 +160,6 @@ export function ParticleField({ attractor }: ParticleFieldProps) {
           }
         }
 
-        // Flow toward selected role segment for ~1.2s
         if (activeAttractor) {
           const dx = activeAttractor.x - dot.x;
           const dy = activeAttractor.y - dot.y;
@@ -181,14 +179,15 @@ export function ParticleField({ attractor }: ParticleFieldProps) {
         if (dot.x < -4) dot.x = width + 4;
         if (dot.x > width + 4) dot.x = -4;
 
-        const b = dot.alpha < 0.18 ? 0 : dot.alpha < 0.27 ? 1 : 2;
+        const b = dot.alpha < 0.16 ? 0 : dot.alpha < 0.24 ? 1 : 2;
         buckets[b].push(dot);
       }
 
-      const alphas = [0.14, 0.24, 0.34];
+      const rgb = isDarkHero ? '243, 241, 234' : '20, 25, 31';
+      const alphas = isDarkHero ? [0.14, 0.24, 0.34] : [0.1, 0.18, 0.26];
       buckets.forEach((group, idx) => {
         if (group.length === 0) return;
-        ctx.fillStyle = `rgba(237, 237, 237, ${alphas[idx]})`;
+        ctx.fillStyle = `rgba(${rgb}, ${alphas[idx]})`;
         ctx.beginPath();
         for (const d of group) {
           ctx.moveTo(d.x + d.radius, d.y);
@@ -213,10 +212,9 @@ export function ParticleField({ attractor }: ParticleFieldProps) {
     };
   }, [motionLevel, theme, supportsFinePointer]);
 
-  if (motionLevel !== 'full' || theme !== 'dark') {
+  if (motionLevel !== 'full') {
     return null;
   }
 
   return <canvas ref={canvasRef} className="particle-canvas" aria-hidden="true" />;
 }
-
