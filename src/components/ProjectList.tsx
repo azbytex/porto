@@ -10,102 +10,38 @@ interface ProjectListProps {
   selectedRole: RoleId | null;
 }
 
-function FeaturedSpecimen({ project }: { project: ProjectItem }) {
-  const [fotokanMode, setFotokanMode] = useState<'strip' | 'kolase' | 'mirror'>('strip');
-
+function FeaturedVisual({ project }: { project: ProjectItem }) {
   if (project.id === 'slonest') {
-    const bars = [26, 48, 22, 56, 36, 68, 52, 84];
     return (
-      <div className="featured-specimen">
-        <div className="specimen-meta-head">
-          <span>Aktivitas jeda layar</span>
-          <span className="specimen-accent-label">Real-time</span>
-        </div>
-
-        <div className="specimen-pill-bars" aria-hidden="true">
-          {bars.map((pct, i) => (
-            <m.span
-              key={i}
-              className={`specimen-pill-bar ${i === bars.length - 1 ? 'is-accent' : ''}`}
-              initial={{ scaleY: 0.2 }}
-              animate={{ scaleY: pct / 100 }}
-              transition={{ duration: 0.45, delay: i * 0.04, ease: [0.16, 1, 0.3, 1] }}
-            />
-          ))}
-        </div>
-
-        <p className="specimen-foot">
-          Pratinjau sinkronisasi misi harian perangkat Ibu &amp; anak.
-        </p>
-      </div>
-    );
-  }
-
-  if (project.id === 'fotokan') {
-    return (
-      <div className="featured-specimen">
-        <div className="specimen-meta-head">
-          <span>Studio Photobooth</span>
-          <span className="specimen-accent-label">Browser</span>
-        </div>
-
-        <div className="specimen-tabs">
-          {(['strip', 'kolase', 'mirror'] as const).map((mode) => (
-            <button
-              key={mode}
-              type="button"
-              className="specimen-tab-btn"
-              aria-pressed={fotokanMode === mode}
-              onClick={() => setFotokanMode(mode)}
-            >
-              {mode === 'strip' ? 'Strip' : mode === 'kolase' ? 'Kolase' : 'Mirror'}
-            </button>
-          ))}
-        </div>
-
-        <p className="specimen-foot">
-          {fotokanMode === 'strip'
-            ? 'Layout strip 2, 3, 4, atau 6 foto siap unduh langsung.'
-            : fotokanMode === 'kolase'
-              ? 'Kolase grid 2×2 dan 2×3 dengan timer 3, 5, atau 10 detik.'
-              : 'Kamera depan/belakang dengan mode cermin & efek flash.'}
-        </p>
+      <div className="featured-visual is-image">
+        <img
+          src="/projects/slonest.png"
+          alt="Pratinjau aplikasi Slonest dari README GitHub"
+          className="featured-visual-img"
+          loading="lazy"
+        />
       </div>
     );
   }
 
   if (project.id === 'xvoid') {
     return (
-      <div className="featured-specimen">
-        <div className="specimen-meta-head">
-          <span>xvoid-hub.vercel.app</span>
-          <span className="specimen-accent-label">Online</span>
-        </div>
-        <pre className="specimen-terminal">
-{`Portal : X-Void Web Hub
-Fokus  : Intelligence · OSINT · Security
-Status : Aktif & dapat diakses publik`}
-        </pre>
-        <p className="specimen-foot">
-          Platform terpusat ekosistem tools X-Void berbasis Python &amp; web.
-        </p>
+      <div className="featured-visual is-image">
+        <img
+          src="/projects/xvoid.png"
+          alt="Pratinjau platform X-Void Hub dari README GitHub"
+          className="featured-visual-img"
+          loading="lazy"
+        />
       </div>
     );
   }
 
   return (
-    <div className="featured-specimen">
-      <div className="specimen-meta-head">
-        <span>Camera Tracking</span>
-        <span className="specimen-accent-label">Kotlin</span>
-      </div>
-      <pre className="specimen-terminal">
-{`[Android Native]
-Camera Frame -> Target Detection -> Auto Track`}
-      </pre>
-      <p className="specimen-foot">
-        Otomasi pelacakan kamera real-time di perangkat Android.
-      </p>
+    <div className="featured-visual is-text">
+      <p className="visual-type">{project.category}</p>
+      <p className="visual-title">{project.title}</p>
+      <p className="visual-note">{project.proof}</p>
     </div>
   );
 }
@@ -134,7 +70,6 @@ export function ProjectList({ selectedRole }: ProjectListProps) {
 
   const [featuredId, setFeaturedId] = useState<string>(orderedProjects[0].id);
 
-  // Sync featured card to the top relevant project when visitor selects a role
   useEffect(() => {
     if (activeOption) {
       setFeaturedId(activeOption.topProjectIds[0]);
@@ -155,11 +90,11 @@ export function ProjectList({ selectedRole }: ProjectListProps) {
           <div className="projects-header-row">
             <SectionHeading id="proyek-heading" text="Proyek yang sudah dibangun." />
             <p className="projects-sublead">
-              Karya pilihan yang bisa langsung dibuka kode sumber maupun demonya.
+              Karya pilihan yang bisa langsung dibuka repositori maupun demonya.
             </p>
           </div>
 
-          {/* Featured Spotlight Card */}
+          {/* Featured Spotlight Card (Title, Tipe, Deskripsi, Repo + Gambar README) */}
           <AnimatePresence mode="wait">
             <m.article
               key={featuredProject.id}
@@ -172,36 +107,20 @@ export function ProjectList({ selectedRole }: ProjectListProps) {
               transition={{ duration: canAnimate ? 0.28 : 0, ease: [0.16, 1, 0.3, 1] }}
             >
               <div className="featured-left">
-                <div className="featured-meta">
-                  <span className="featured-index">{featuredProject.number} · Unggulan</span>
-                  <span className="project-cat-pill">{featuredProject.category}</span>
-                  <span className="project-year-pill">{featuredProject.year}</span>
+                <p className="project-plain-meta">
+                  <span>{featuredProject.category}</span>
+                  <span> · </span>
+                  <span>{featuredProject.year}</span>
                   {topIds.includes(featuredProject.id) && (
-                    <span className="project-relevant-tag">Relevan untuk Anda</span>
+                    <>
+                      <span> · </span>
+                      <span className="project-relevant-text">Relevan untuk Anda</span>
+                    </>
                   )}
-                </div>
+                </p>
 
                 <h3 className="featured-title">{featuredProject.title}</h3>
                 <p className="featured-summary">{featuredProject.summary}</p>
-
-                <div className="featured-pillars">
-                  <div>
-                    <div className="pillar-label">Masalah</div>
-                    <p className="pillar-text">{featuredProject.problem}</p>
-                  </div>
-                  <div>
-                    <div className="pillar-label">Pendekatan</div>
-                    <p className="pillar-text">{featuredProject.approach}</p>
-                  </div>
-                  <div>
-                    <div className="pillar-label">Sorotan teknis</div>
-                    <p className="pillar-text">{featuredProject.highlights[0]}</p>
-                  </div>
-                </div>
-
-                <p className="project-stack-line">
-                  {featuredProject.stack.join(' · ')}
-                </p>
 
                 <div className="project-links">
                   <a
@@ -210,7 +129,7 @@ export function ProjectList({ selectedRole }: ProjectListProps) {
                     rel="noopener noreferrer"
                     className="project-ext-link"
                   >
-                    <span>Buka kode sumber</span>
+                    <span>Lihat repositori</span>
                     <ArrowUpRight size={15} aria-hidden="true" />
                   </a>
                   {featuredProject.liveUrl && (
@@ -227,11 +146,11 @@ export function ProjectList({ selectedRole }: ProjectListProps) {
                 </div>
               </div>
 
-              <FeaturedSpecimen project={featuredProject} />
+              <FeaturedVisual project={featuredProject} />
             </m.article>
           </AnimatePresence>
 
-          {/* 3-Column Secondary Project Cards */}
+          {/* 3-Column Secondary Project Cards (Simple: Title, Tipe, Deskripsi, Repo) */}
           <div className="secondary-grid">
             {secondaryProjects.map((project) => {
               const isRelevant = topIds.includes(project.id);
@@ -250,41 +169,52 @@ export function ProjectList({ selectedRole }: ProjectListProps) {
                     type="button"
                     className="secondary-card-select"
                     onClick={() => setFeaturedId(project.id)}
-                    aria-label={`Tampilkan detail ${project.title}`}
+                    aria-label={`Tampilkan ${project.title}`}
                   >
-                    <div className="secondary-top">
-                      <span className="project-num">{project.number}</span>
-                      <span className="project-cat-pill">{project.category}</span>
-                    </div>
-
-                    {isRelevant && (
-                      <span className="project-relevant-tag" style={{ alignSelf: 'flex-start' }}>
-                        Relevan untuk Anda
-                      </span>
-                    )}
+                    <p className="project-plain-meta">
+                      <span>{project.category}</span>
+                      <span> · </span>
+                      <span>{project.year}</span>
+                      {isRelevant && (
+                        <>
+                          <span> · </span>
+                          <span className="project-relevant-text">Relevan</span>
+                        </>
+                      )}
+                    </p>
 
                     <h3 className="secondary-title">{project.title}</h3>
                     <p className="secondary-summary">{project.summary}</p>
                   </button>
 
                   <div className="secondary-footer">
-                    <span className="project-year">{project.year}</span>
                     <a
-                      href={project.liveUrl ?? project.repoUrl}
+                      href={project.repoUrl}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="secondary-ext-link"
                     >
-                      <span>Lihat proyek</span>
+                      <span>Repositori</span>
                       <ArrowUpRight size={14} aria-hidden="true" />
                     </a>
+                    {project.liveUrl && (
+                      <a
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="secondary-ext-link"
+                      >
+                        <span>Demo</span>
+                        <ArrowUpRight size={14} aria-hidden="true" />
+                      </a>
+                    )}
                   </div>
                 </m.article>
               );
             })}
           </div>
 
-          {/* GitHub Archive Strip */}
+          {/* Simple Archive Links */}
           <div className="archive-block">
             <div className="archive-header">
               <h3 className="archive-title">Repositori GitHub lainnya</h3>
@@ -309,7 +239,7 @@ export function ProjectList({ selectedRole }: ProjectListProps) {
                   className="archive-card"
                 >
                   <div className="archive-card-top">
-                    <span className="archive-tag">{repo.tag}</span>
+                    <span className="archive-type">{repo.tag}</span>
                     <ArrowUpRight size={15} aria-hidden="true" />
                   </div>
                   <div className="archive-name">{repo.name}</div>
