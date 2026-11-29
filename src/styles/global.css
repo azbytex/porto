@@ -373,14 +373,23 @@ textarea {
 /* Section 1: Pembuka (~80svh) + ParticleField behind text */
 .hero-section {
   position: relative;
-  min-height: 80svh;
-  display: flex;
-  align-items: center;
-  padding-top: var(--s-16);
-  padding-bottom: var(--s-16);
+  padding-top: var(--s-6);
+  padding-bottom: var(--s-10);
   background-color: var(--bg);
   color: var(--text);
   overflow: clip;
+  transition: background-color 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (min-width: 860px) {
+  .hero-section {
+    min-height: 80svh;
+    display: flex;
+    align-items: center;
+    padding-top: var(--s-16);
+    padding-bottom: var(--s-16);
+  }
 }
 
 @media (max-height: 499px) and (orientation: landscape) {
@@ -406,37 +415,55 @@ textarea {
   width: 100%;
 }
 
+/* Mobile & Desktop keep 2-column split: text left, photo right */
 .hero-split {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--s-6);
-  align-items: center;
-  margin-bottom: var(--s-6);
+  grid-template-columns: 1.32fr 0.78fr;
+  gap: 12px;
+  align-items: start;
+  margin-bottom: var(--s-4);
 }
 
 @media (min-width: 860px) {
   .hero-split {
     grid-template-columns: 1.28fr 0.72fr;
     gap: var(--s-10);
+    align-items: center;
+    margin-bottom: var(--s-6);
   }
 }
 
 .hero-kicker {
-  margin: 0 0 var(--s-3);
+  margin: 0 0 6px;
   font-family: var(--font-sans);
-  font-size: 0.9375rem;
+  font-size: 0.72rem;
   font-weight: 500;
+  line-height: 1.35;
   color: var(--text-muted);
 }
 
+@media (min-width: 860px) {
+  .hero-kicker {
+    margin: 0 0 var(--s-3);
+    font-size: 0.9375rem;
+  }
+}
+
 .hero-name {
-  margin: 0 0 var(--s-4);
+  margin: 0 0 8px;
   font-family: var(--font-name);
-  font-size: clamp(2.65rem, min(7.4vw, 20svh), 5.65rem);
+  font-size: clamp(1.55rem, 6.4vw, 2.6rem);
   font-weight: 700;
   line-height: 0.96;
   letter-spacing: -0.03em;
   color: var(--text);
+}
+
+@media (min-width: 860px) {
+  .hero-name {
+    margin: 0 0 var(--s-4);
+    font-size: clamp(2.65rem, min(7.4vw, 20svh), 5.65rem);
+  }
 }
 
 .name-mask {
@@ -452,40 +479,72 @@ textarea {
   max-width: 60ch;
   display: flex;
   flex-direction: column;
-  gap: var(--s-3);
+  gap: 6px;
+}
+
+@media (min-width: 860px) {
+  .hero-copy {
+    gap: var(--s-3);
+  }
 }
 
 .hero-pitch {
   margin: 0;
   font-family: var(--font-hero-copy);
-  font-size: clamp(1.125rem, 1.8vw, 1.3rem);
+  font-size: 0.8125rem;
   font-weight: 600;
-  line-height: 1.45;
+  line-height: 1.42;
   color: var(--text);
 }
 
 .hero-bio {
   margin: 0;
   font-family: var(--font-hero-copy);
-  font-size: 0.975rem;
+  font-size: 0.75rem;
   font-weight: 500;
-  line-height: 1.65;
+  line-height: 1.5;
   color: var(--text-secondary);
+}
+
+.hero-bio-extended {
+  display: none;
+}
+
+@media (min-width: 860px) {
+  .hero-pitch {
+    font-size: clamp(1.125rem, 1.8vw, 1.3rem);
+    line-height: 1.45;
+  }
+
+  .hero-bio {
+    font-size: 0.975rem;
+    line-height: 1.65;
+  }
+
+  .hero-bio-extended {
+    display: block;
+  }
 }
 
 .hero-portrait-frame {
   margin: 0;
   width: 100%;
-  max-width: 340px;
+  max-width: 156px;
+  justify-self: end;
   border: 1px solid var(--line);
   border-radius: var(--radius-panel);
   background-color: var(--surface);
   overflow: hidden;
 }
 
+@media (min-width: 560px) {
+  .hero-portrait-frame {
+    max-width: 220px;
+  }
+}
+
 @media (min-width: 860px) {
   .hero-portrait-frame {
-    justify-self: end;
     max-width: 360px;
   }
 }
@@ -515,40 +574,32 @@ textarea {
 
 .hero-portrait-caption {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--s-2);
-  padding: var(--s-3) var(--s-4);
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 6px 8px;
   border-top: 1px solid var(--line);
   font-family: var(--font-sans);
-  font-size: 0.8125rem;
+  font-size: 0.6875rem;
   font-weight: 500;
   color: var(--text-muted);
+}
+
+@media (min-width: 860px) {
+  .hero-portrait-caption {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s-2);
+    padding: var(--s-3) var(--s-4);
+    font-size: 0.8125rem;
+  }
 }
 
 .caption-icon-item {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-}
-
-.hero-pitch {
-  margin: 0;
-  font-size: clamp(1.125rem, 1.8vw, 1.25rem);
-  font-weight: 500;
-  line-height: 1.45;
-  color: var(--text-secondary);
-}
-
-.hero-bio {
-  margin: 0;
-  color: var(--text-secondary);
-}
-
-.hero-status {
-  margin: 0;
-  font-size: 0.875rem;
-  color: var(--text-muted);
+  gap: 5px;
 }
 
 .hero-cta-bar {
@@ -899,16 +950,17 @@ textarea {
   color: var(--text-secondary);
 }
 
-/* 3-Column Secondary Project Grid */
+/* Compact Project Grid (2 columns on mobile, 3 columns on desktop for many choices) */
 .secondary-grid {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--s-4);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
 }
 
 @media (min-width: 768px) {
   .secondary-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--s-3);
   }
 }
 
@@ -919,11 +971,18 @@ textarea {
   border: 1px solid var(--line);
   border-radius: var(--radius-panel);
   background-color: var(--surface-raised);
-  padding: var(--s-6);
-  gap: var(--s-4);
+  padding: 12px;
+  gap: 10px;
   transition: border-color 180ms var(--ease-standard),
     transform 200ms var(--ease-out),
     background-color 180ms var(--ease-standard);
+}
+
+@media (min-width: 768px) {
+  .secondary-card {
+    padding: var(--s-4);
+    gap: var(--s-3);
+  }
 }
 
 .secondary-card:hover {
@@ -945,7 +1004,7 @@ textarea {
   cursor: pointer;
   display: flex;
   flex-direction: column;
-  gap: var(--s-3);
+  gap: 6px;
 }
 
 .secondary-top {
@@ -959,34 +1018,50 @@ textarea {
 .secondary-title {
   margin: 0;
   font-family: var(--font-sans);
-  font-size: 1.1875rem;
+  font-size: 0.9375rem;
   font-weight: 700;
   line-height: 1.3;
   letter-spacing: -0.015em;
   color: var(--text);
 }
 
+@media (min-width: 768px) {
+  .secondary-title {
+    font-size: 1.0625rem;
+  }
+}
+
 .secondary-summary {
   margin: 0;
-  font-size: 0.9375rem;
-  line-height: 1.55;
+  font-size: 0.8125rem;
+  line-height: 1.45;
   color: var(--text-secondary);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+@media (min-width: 768px) {
+  .secondary-summary {
+    font-size: 0.875rem;
+  }
 }
 
 .secondary-footer {
   display: flex;
   align-items: center;
   justify-content: flex-start;
-  gap: var(--s-4);
-  padding-top: var(--s-3);
+  gap: var(--s-3);
+  padding-top: 8px;
   border-top: 1px solid var(--line);
 }
 
 .secondary-ext-link {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  font-size: 0.875rem;
+  gap: 4px;
+  font-size: 0.8125rem;
   font-weight: 600;
   color: var(--text);
   text-decoration: none;
@@ -1107,21 +1182,22 @@ textarea {
 
 .archive-grid {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--s-3);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
 }
 
-@media (min-width: 640px) {
+@media (min-width: 768px) {
   .archive-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--s-3);
   }
 }
 
 .archive-card {
   display: flex;
   flex-direction: column;
-  gap: var(--s-2);
-  padding: var(--s-4);
+  gap: 6px;
+  padding: 12px;
   border: 1px solid var(--line);
   border-radius: var(--radius-panel);
   background-color: var(--surface-raised);
@@ -1130,6 +1206,13 @@ textarea {
   transition: border-color 160ms var(--ease-standard),
     background-color 160ms var(--ease-standard),
     transform 180ms var(--ease-out);
+}
+
+@media (min-width: 768px) {
+  .archive-card {
+    padding: var(--s-4);
+    gap: var(--s-2);
+  }
 }
 
 .archive-card:hover {
@@ -1147,13 +1230,13 @@ textarea {
 
 .archive-type {
   font-family: var(--font-sans);
-  font-size: 0.8125rem;
+  font-size: 0.75rem;
   color: var(--text-muted);
 }
 
 .archive-name {
   font-family: var(--font-sans);
-  font-size: 1rem;
+  font-size: 0.9375rem;
   font-weight: 700;
   letter-spacing: -0.01em;
   color: var(--text);
@@ -1162,7 +1245,7 @@ textarea {
 
 .archive-desc {
   margin: 0;
-  font-size: 0.875rem;
+  font-size: 0.8125rem;
   line-height: 1.45;
   color: var(--text-secondary);
 }

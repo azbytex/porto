@@ -151,24 +151,40 @@ export const portfolioData = {
   ] satisfies ProjectItem[],
   otherRepos: [
     {
-      name: 'Coffee Shop POS & IT Service System',
+      name: 'Coffee Shop POS',
       tag: 'PHP · Laravel',
-      description:
-        'Aplikasi kasir transaksi kedai kopi serta sistem manajemen servis perangkat IT lengkap dengan pelacakan status & cetak faktur otomatis.',
+      description: 'Aplikasi kasir untuk pencatatan transaksi penjualan kedai kopi.',
       url: 'https://github.com/azbytex?tab=repositories',
     },
     {
-      name: 'Education-Website-Mesozoic',
+      name: 'IT Service System',
+      tag: 'PHP · Fullstack',
+      description: 'Manajemen servis perangkat IT, status perbaikan, & faktur otomatis.',
+      url: 'https://github.com/azbytex?tab=repositories',
+    },
+    {
+      name: 'Local News Portal',
+      tag: 'Web Developer',
+      description: 'Portal berita lokal untuk publikasi dan pengelolaan konten berita.',
+      url: 'https://github.com/azbytex?tab=repositories',
+    },
+    {
+      name: 'Education Mesozoic',
       tag: 'HTML · Edukasi',
       description: 'Website informasi edukatif bertema era Mesozoikum.',
       url: 'https://github.com/azbytex/Education-Website-Mesozoic',
     },
     {
-      name: 'telurasin & cherry-update',
-      tag: 'Web & App Release',
-      description:
-        'Etalase pemesanan telur asin online serta distribusi rilis pembaruan otomatis aplikasi Cherry.',
+      name: 'telurasin',
+      tag: 'Web · UMKM',
+      description: 'Etalase pemesanan telur asin berbasis web secara online.',
       url: 'https://github.com/azbytex/telurasin',
+    },
+    {
+      name: 'cherry-update',
+      tag: 'Release · App',
+      description: 'Distribusi rilis pembaruan otomatis dan paket aplikasi Cherry.',
+      url: 'https://github.com/azbytex/cherry-update',
     },
   ],
   experiences: [

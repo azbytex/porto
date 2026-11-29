@@ -46,7 +46,7 @@ export function Hero() {
             <div className="hero-copy">
               <p className="hero-pitch">{portfolioData.profile.pitch}</p>
               <p className="hero-bio">{portfolioData.profile.bio}</p>
-              <p className="hero-bio">{portfolioData.profile.bioExtended}</p>
+              <p className="hero-bio hero-bio-extended">{portfolioData.profile.bioExtended}</p>
             </div>
           </div>
 
