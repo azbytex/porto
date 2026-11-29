@@ -1,11 +1,7 @@
-import { FormEvent, useEffect, useState } from 'react';
+import { FormEvent, useState } from 'react';
 import { AlertTriangle, Check } from 'lucide-react';
 import { portfolioData } from '../data/portfolio';
 import { MagneticButton, SectionHeading } from './AnimatedMotionPrimitives';
-
-interface ContactSectionProps {
-  prefilledMessage: string;
-}
 
 interface FieldErrors {
   name?: string;
@@ -15,22 +11,16 @@ interface FieldErrors {
 
 type SendStage = 'idle' | 'sending' | 'sent';
 
-export function ContactSection({ prefilledMessage }: ContactSectionProps) {
+export function ContactSection() {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
-  const [message, setMessage] = useState(prefilledMessage);
+  const [message, setMessage] = useState('');
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [sendStage, setSendStage] = useState<SendStage>('idle');
   const [errors, setErrors] = useState<FieldErrors>({});
   const [feedback, setFeedback] = useState<{ type: 'success' | 'error'; text: string } | null>(
     null
   );
-
-  useEffect(() => {
-    if (prefilledMessage) {
-      setMessage(prefilledMessage);
-    }
-  }, [prefilledMessage]);
 
   function validate(): FieldErrors {
     const next: FieldErrors = {};
@@ -194,7 +184,6 @@ export function ContactSection({ prefilledMessage }: ContactSectionProps) {
             )}
 
             <div className="form-actions">
-              {/* M9 magnetic + M11 label -> spinner -> drawn SVG checkmark */}
               <MagneticButton
                 type="submit"
                 className="btn-primary m11-btn"

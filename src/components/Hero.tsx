@@ -1,33 +1,18 @@
-import { useState } from 'react';
+import { Download } from 'lucide-react';
 import { m } from 'motion/react';
-import { portfolioData, RoleId } from '../data/portfolio';
+import { portfolioData } from '../data/portfolio';
 import { useMotionPrefs } from './MotionProvider';
 import { ParticleField } from './ParticleField';
-import { RoleMatch } from './RoleMatch';
+import { DrawnRule } from './AnimatedMotionPrimitives';
 
-interface HeroProps {
-  selectedRole: RoleId | null;
-  onSelectRole: (role: RoleId) => void;
-  onWriteMessage: (template: string) => void;
-}
-
-export function Hero({ selectedRole, onSelectRole, onWriteMessage }: HeroProps) {
+export function Hero() {
   const { motionLevel } = useMotionPrefs();
-  const [attractor, setAttractor] = useState<{ x: number; y: number; pulseId: number } | null>(null);
   const isFull = motionLevel === 'full';
   const canAnimate = motionLevel !== 'none';
 
-  function handleRoleChoice(role: RoleId, coords?: { x: number; y: number }) {
-    if (coords) {
-      setAttractor({ x: coords.x, y: coords.y, pulseId: Date.now() });
-    }
-    onSelectRole(role);
-  }
-
   return (
     <section id="top" className="hero-section">
-      {/* M2: 24-40 particle canvas behind text */}
-      <ParticleField attractor={attractor} />
+      <ParticleField attractor={null} />
 
       <div className="container hero-inner">
         <div className="hero-split">
@@ -36,7 +21,6 @@ export function Hero({ selectedRole, onSelectRole, onWriteMessage }: HeroProps) 
               {portfolioData.profile.major} · {portfolioData.profile.university}
             </p>
 
-            {/* M1: Custom display typography (Syne) rising from mask */}
             <h1 className="hero-name">
               <span className="name-mask">
                 <m.span
@@ -71,7 +55,6 @@ export function Hero({ selectedRole, onSelectRole, onWriteMessage }: HeroProps) 
             </div>
           </div>
 
-          {/* Editorial Portrait Frame beside custom display typography */}
           <m.figure
             className="hero-portrait-frame"
             initial={
@@ -102,11 +85,25 @@ export function Hero({ selectedRole, onSelectRole, onWriteMessage }: HeroProps) 
           </m.figure>
         </div>
 
-        <RoleMatch
-          selectedRole={selectedRole}
-          onSelectRole={handleRoleChoice}
-          onWriteMessage={onWriteMessage}
-        />
+        <div className="hero-cta-bar">
+          <DrawnRule />
+          <div className="hero-cta-actions">
+            <a
+              href="/Azka-Marta-Viqar-Resume.pdf"
+              download="Azka-Marta-Viqar-Resume.pdf"
+              className="btn-primary"
+            >
+              <Download size={16} aria-hidden="true" />
+              <span>Download Resume</span>
+            </a>
+            <a href="#proyek" className="btn-text">
+              Lihat proyek
+            </a>
+            <a href="#kontak" className="btn-text">
+              Hubungi saya
+            </a>
+          </div>
+        </div>
       </div>
     </section>
   );

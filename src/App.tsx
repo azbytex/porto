@@ -1,5 +1,4 @@
-import { useState } from 'react';
-import { portfolioData, RoleId } from './data/portfolio';
+import { portfolioData } from './data/portfolio';
 import { MotionLevel, MotionProvider, useMotionPrefs } from './components/MotionProvider';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
@@ -16,29 +15,16 @@ const motionChoices: { value: MotionLevel; label: string }[] = [
 
 function PortfolioShell() {
   const { motionLevel, setMotionLevel } = useMotionPrefs();
-  const [selectedRole, setSelectedRole] = useState<RoleId | null>(null);
-  const [prefilledMessage, setPrefilledMessage] = useState('');
-
-  function handleWriteMessage(template: string) {
-    setPrefilledMessage(template);
-    document
-      .getElementById('kontak')
-      ?.scrollIntoView({ behavior: motionLevel === 'none' ? 'auto' : 'smooth' });
-  }
 
   return (
     <>
       <Navbar />
 
       <main>
-        <Hero
-          selectedRole={selectedRole}
-          onSelectRole={setSelectedRole}
-          onWriteMessage={handleWriteMessage}
-        />
-        <ProjectList selectedRole={selectedRole} />
+        <Hero />
+        <ProjectList />
         <Experience />
-        <ContactSection prefilledMessage={prefilledMessage} />
+        <ContactSection />
       </main>
 
       <footer className="site-footer">

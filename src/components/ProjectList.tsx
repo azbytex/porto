@@ -1,14 +1,10 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { AnimatePresence, m } from 'motion/react';
-import { portfolioData, ProjectItem, RoleId } from '../data/portfolio';
+import { portfolioData, ProjectItem } from '../data/portfolio';
 import { useMotionPrefs } from './MotionProvider';
 import { Curtain } from './Curtain';
 import { SectionHeading } from './AnimatedMotionPrimitives';
-
-interface ProjectListProps {
-  selectedRole: RoleId | null;
-}
 
 function FeaturedVisual({ project }: { project: ProjectItem }) {
   if (project.id === 'slonest') {
@@ -46,39 +42,13 @@ function FeaturedVisual({ project }: { project: ProjectItem }) {
   );
 }
 
-export function ProjectList({ selectedRole }: ProjectListProps) {
+export function ProjectList() {
   const { motionLevel } = useMotionPrefs();
-
-  const activeOption = selectedRole
-    ? portfolioData.roleOptions.find((opt) => opt.id === selectedRole) ?? null
-    : null;
-
-  const topIds: readonly string[] = activeOption?.topProjectIds ?? [];
-
-  const orderedProjects = useMemo(() => {
-    if (!activeOption) return portfolioData.projects;
-    const priorityMap = new Map<string, number>();
-    activeOption.topProjectIds.forEach((id, idx) => priorityMap.set(id, idx));
-
-    return [...portfolioData.projects].sort((a, b) => {
-      const aRank = priorityMap.has(a.id) ? priorityMap.get(a.id)! : 99;
-      const bRank = priorityMap.has(b.id) ? priorityMap.get(b.id)! : 99;
-      if (aRank !== bRank) return aRank - bRank;
-      return Number(a.number) - Number(b.number);
-    });
-  }, [activeOption]);
-
-  const [featuredId, setFeaturedId] = useState<string>(orderedProjects[0].id);
-
-  useEffect(() => {
-    if (activeOption) {
-      setFeaturedId(activeOption.topProjectIds[0]);
-    }
-  }, [activeOption]);
+  const [featuredId, setFeaturedId] = useState<string>(portfolioData.projects[0].id);
 
   const featuredProject =
-    orderedProjects.find((p) => p.id === featuredId) ?? orderedProjects[0];
-  const secondaryProjects = orderedProjects.filter((p) => p.id !== featuredProject.id);
+    portfolioData.projects.find((p) => p.id === featuredId) ?? portfolioData.projects[0];
+  const secondaryProjects = portfolioData.projects.filter((p) => p.id !== featuredProject.id);
 
   const canAnimate = motionLevel !== 'none';
   const useFlip = motionLevel === 'full';
@@ -94,13 +64,10 @@ export function ProjectList({ selectedRole }: ProjectListProps) {
             </p>
           </div>
 
-          {/* Featured Spotlight Card (Title, Tipe, Deskripsi, Repo + Gambar README) */}
           <AnimatePresence mode="wait">
             <m.article
               key={featuredProject.id}
-              className={`featured-card ${
-                topIds.includes(featuredProject.id) ? 'is-relevant' : ''
-              }`}
+              className="featured-card"
               initial={canAnimate ? { opacity: 0, y: 10 } : false}
               animate={{ opacity: 1, y: 0 }}
               exit={canAnimate ? { opacity: 0, y: -8 } : undefined}
@@ -111,12 +78,6 @@ export function ProjectList({ selectedRole }: ProjectListProps) {
                   <span>{featuredProject.category}</span>
                   <span> · </span>
                   <span>{featuredProject.year}</span>
-                  {topIds.includes(featuredProject.id) && (
-                    <>
-                      <span> · </span>
-                      <span className="project-relevant-text">Relevan untuk Anda</span>
-                    </>
-                  )}
                 </p>
 
                 <h3 className="featured-title">{featuredProject.title}</h3>
@@ -150,71 +111,58 @@ export function ProjectList({ selectedRole }: ProjectListProps) {
             </m.article>
           </AnimatePresence>
 
-          {/* 3-Column Secondary Project Cards (Simple: Title, Tipe, Deskripsi, Repo) */}
           <div className="secondary-grid">
-            {secondaryProjects.map((project) => {
-              const isRelevant = topIds.includes(project.id);
-              return (
-                <m.article
-                  key={project.id}
-                  layout={useFlip ? 'position' : false}
-                  transition={
-                    useFlip
-                      ? { duration: 0.42, ease: [0.2, 0, 0, 1] }
-                      : { duration: 0 }
-                  }
-                  className={`secondary-card ${isRelevant ? 'is-relevant' : ''}`}
+            {secondaryProjects.map((project) => (
+              <m.article
+                key={project.id}
+                layout={useFlip ? 'position' : false}
+                transition={
+                  useFlip ? { duration: 0.42, ease: [0.2, 0, 0, 1] } : { duration: 0 }
+                }
+                className="secondary-card"
+              >
+                <button
+                  type="button"
+                  className="secondary-card-select"
+                  onClick={() => setFeaturedId(project.id)}
+                  aria-label={`Tampilkan ${project.title}`}
                 >
-                  <button
-                    type="button"
-                    className="secondary-card-select"
-                    onClick={() => setFeaturedId(project.id)}
-                    aria-label={`Tampilkan ${project.title}`}
+                  <p className="project-plain-meta">
+                    <span>{project.category}</span>
+                    <span> · </span>
+                    <span>{project.year}</span>
+                  </p>
+
+                  <h3 className="secondary-title">{project.title}</h3>
+                  <p className="secondary-summary">{project.summary}</p>
+                </button>
+
+                <div className="secondary-footer">
+                  <a
+                    href={project.repoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="secondary-ext-link"
                   >
-                    <p className="project-plain-meta">
-                      <span>{project.category}</span>
-                      <span> · </span>
-                      <span>{project.year}</span>
-                      {isRelevant && (
-                        <>
-                          <span> · </span>
-                          <span className="project-relevant-text">Relevan</span>
-                        </>
-                      )}
-                    </p>
-
-                    <h3 className="secondary-title">{project.title}</h3>
-                    <p className="secondary-summary">{project.summary}</p>
-                  </button>
-
-                  <div className="secondary-footer">
+                    <span>Repositori</span>
+                    <ArrowUpRight size={14} aria-hidden="true" />
+                  </a>
+                  {project.liveUrl && (
                     <a
-                      href={project.repoUrl}
+                      href={project.liveUrl}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="secondary-ext-link"
                     >
-                      <span>Repositori</span>
+                      <span>Demo</span>
                       <ArrowUpRight size={14} aria-hidden="true" />
                     </a>
-                    {project.liveUrl && (
-                      <a
-                        href={project.liveUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="secondary-ext-link"
-                      >
-                        <span>Demo</span>
-                        <ArrowUpRight size={14} aria-hidden="true" />
-                      </a>
-                    )}
-                  </div>
-                </m.article>
-              );
-            })}
+                  )}
+                </div>
+              </m.article>
+            ))}
           </div>
 
-          {/* Simple Archive Links */}
           <div className="archive-block">
             <div className="archive-header">
               <h3 className="archive-title">Repositori GitHub lainnya</h3>

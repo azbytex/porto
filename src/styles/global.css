@@ -530,9 +530,15 @@ textarea {
   color: var(--text-muted);
 }
 
-/* RoleMatch inside Pembuka (M3 sliding & resizing segment indicator) */
-.role-block {
-  padding-top: var(--s-6);
+.hero-cta-bar {
+  padding-top: var(--s-2);
+}
+
+.hero-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-4);
 }
 
 .drawn-rule {
