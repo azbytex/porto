@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { Contrast, Moon, Sun } from 'lucide-react';
 import { m, useMotionValueEvent, useScroll } from 'motion/react';
 import { portfolioData } from '../data/portfolio';
 import { ThemeMode, useMotionPrefs } from './MotionProvider';
@@ -11,13 +12,19 @@ const navItems = [
 ];
 
 const themeOptions: { value: ThemeMode; label: string }[] = [
-  { value: 'mix', label: 'Mix' },
-  { value: 'light', label: 'Terang' },
-  { value: 'dark', label: 'Gelap' },
+  { value: 'mix', label: 'Mode Mix (Putih & Gelap)' },
+  { value: 'light', label: 'Mode Terang' },
+  { value: 'dark', label: 'Mode Gelap' },
 ];
 
+function ThemeIcon({ mode }: { mode: ThemeMode }) {
+  if (mode === 'mix') return <Contrast size={15} aria-hidden="true" />;
+  if (mode === 'light') return <Sun size={15} aria-hidden="true" />;
+  return <Moon size={15} aria-hidden="true" />;
+}
+
 export function Navbar() {
-  const { motionLevel, theme, setThemeMode } = useMotionPrefs();
+  const { theme, setThemeMode } = useMotionPrefs();
   const { scrollY } = useScroll();
   const [hidden, setHidden] = useState(false);
   const [activeId, setActiveId] = useState('proyek');
@@ -25,7 +32,7 @@ export function Navbar() {
   const lastY = useRef(0);
 
   useMotionValueEvent(scrollY, 'change', (latest) => {
-    if (menuOpen || motionLevel === 'none') {
+    if (menuOpen) {
       setHidden(false);
       lastY.current = latest;
       return;
@@ -67,7 +74,6 @@ export function Navbar() {
         </a>
 
         <div className="header-right">
-          {/* Desktop 3 inline links + M10 sliding indicator */}
           <nav className="nav-inline" aria-label="Navigasi utama">
             {navItems.map((item) => {
               const isActive = activeId === item.id;
@@ -84,11 +90,7 @@ export function Navbar() {
                     <m.span
                       layoutId="nav-active-indicator"
                       className="nav-indicator"
-                      transition={
-                        motionLevel === 'none'
-                          ? { duration: 0 }
-                          : { type: 'spring', stiffness: 420, damping: 34 }
-                      }
+                      transition={{ type: 'spring', stiffness: 420, damping: 34 }}
                     />
                   )}
                 </div>
@@ -96,15 +98,17 @@ export function Navbar() {
             })}
           </nav>
 
-          {/* 3-mode Theme Switcher: Mix (default) / Terang / Gelap */}
-          <div className="theme-switch-group" role="group" aria-label="Pilih mode tema">
+          {/* 3-Mode Icon-only Theme Switcher (Mix / Terang / Gelap) */}
+          <div className="theme-switch-group" role="group" aria-label="Pilih mode tampilan">
             {themeOptions.map((opt) => {
               const active = theme === opt.value;
               return (
                 <button
                   key={opt.value}
                   type="button"
-                  className="theme-switch-btn"
+                  className="theme-switch-btn is-icon"
+                  aria-label={opt.label}
+                  title={opt.label}
                   aria-pressed={active}
                   onClick={(e) => setThemeMode(opt.value, e)}
                 >
@@ -112,20 +116,21 @@ export function Navbar() {
                     <m.span
                       layoutId="theme-pill-bg"
                       className="theme-switch-bg"
-                      transition={
-                        motionLevel === 'none'
-                          ? { duration: 0 }
-                          : { type: 'spring', stiffness: 420, damping: 34 }
-                      }
+                      transition={{ type: 'spring', stiffness: 360, damping: 28 }}
                     />
                   )}
-                  <span>{opt.label}</span>
+                  <m.span
+                    className="theme-icon-wrap"
+                    animate={{ scale: active ? 1.06 : 0.96, rotate: active ? 0 : -8 }}
+                    transition={{ type: 'spring', stiffness: 340, damping: 24 }}
+                  >
+                    <ThemeIcon mode={opt.value} />
+                  </m.span>
                 </button>
               );
             })}
           </div>
 
-          {/* Mobile menu <-> X */}
           <button
             type="button"
             className="menu-btn"
@@ -143,7 +148,7 @@ export function Navbar() {
                 strokeWidth="1.6"
                 animate={menuOpen ? { y1: 10, y2: 10, rotate: 45 } : { y1: 7, y2: 7, rotate: 0 }}
                 style={{ transformOrigin: '10px 10px' }}
-                transition={{ duration: motionLevel === 'none' ? 0 : 0.18 }}
+                transition={{ duration: 0.2 }}
               />
               <m.line
                 x1="3"
@@ -154,7 +159,7 @@ export function Navbar() {
                 strokeWidth="1.6"
                 animate={menuOpen ? { y1: 10, y2: 10, rotate: -45 } : { y1: 13, y2: 13, rotate: 0 }}
                 style={{ transformOrigin: '10px 10px' }}
-                transition={{ duration: motionLevel === 'none' ? 0 : 0.18 }}
+                transition={{ duration: 0.2 }}
               />
             </svg>
           </button>

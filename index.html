@@ -28,6 +28,7 @@
     <script>
       (function () {
         var root = document.documentElement;
+        root.setAttribute('data-motion', 'full');
         try {
           var savedTheme = localStorage.getItem('azka-theme');
           if (savedTheme === 'mix' || savedTheme === 'light' || savedTheme === 'dark') {
@@ -35,24 +36,9 @@
           } else {
             root.setAttribute('data-theme', 'mix');
           }
-
-          var savedMotion = localStorage.getItem('azka-motion');
-          if (savedMotion === 'full' || savedMotion === 'lite' || savedMotion === 'none') {
-            root.setAttribute('data-motion', savedMotion);
-            return;
-          }
-        } catch (e) {}
-
-        var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        if (reduce) {
-          root.setAttribute('data-motion', 'none');
-          return;
+        } catch (e) {
+          root.setAttribute('data-theme', 'mix');
         }
-        var conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
-        var saveData = conn && conn.saveData;
-        var lowMem = typeof navigator.deviceMemory === 'number' && navigator.deviceMemory <= 2;
-        var lowCpu = typeof navigator.hardwareConcurrency === 'number' && navigator.hardwareConcurrency <= 4;
-        root.setAttribute('data-motion', saveData || lowMem || lowCpu ? 'lite' : 'full');
       })();
     </script>
   </head>

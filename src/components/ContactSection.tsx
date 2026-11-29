@@ -1,5 +1,6 @@
 import { FormEvent, useState } from 'react';
-import { AlertTriangle, Check } from 'lucide-react';
+import { AlertTriangle, ArrowUpRight, Check, Copy, Mail } from 'lucide-react';
+import { m } from 'motion/react';
 import { portfolioData } from '../data/portfolio';
 import { MagneticButton, SectionHeading } from './AnimatedMotionPrimitives';
 
@@ -102,10 +103,59 @@ export function ContactSection() {
       aria-labelledby="kontak-heading"
     >
       <div className="container">
-        <SectionHeading id="kontak-heading" text="Hubungi saya." />
+        <div className="contact-grid">
+          <m.div
+            className="contact-info-col"
+            initial={{ opacity: 0, y: 14 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '-40px' }}
+            transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+          >
+            <SectionHeading id="kontak-heading" text="Hubungi saya." />
+            <p className="contact-lead">
+              Terbuka untuk diskusi proyek pengembangan web, aplikasi mobile, maupun kolaborasi teknis.
+            </p>
 
-        <div className="contact-wrap">
-          <form className="contact-form" onSubmit={handleSubmit} noValidate>
+            <div className="contact-direct-actions">
+              <button type="button" className="contact-pill-btn" onClick={handleCopyEmail}>
+                {copiedEmail ? <Check size={15} aria-hidden="true" /> : <Copy size={15} aria-hidden="true" />}
+                <span>{copiedEmail ? 'Email disalin' : portfolioData.profile.email}</span>
+              </button>
+              <a href={mailtoHref} className="contact-pill-btn">
+                <Mail size={15} aria-hidden="true" />
+                <span>Buka aplikasi email</span>
+              </a>
+            </div>
+
+            <div className="contact-links">
+              <a
+                href={portfolioData.profile.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span>{portfolioData.profile.githubHandle}</span>
+                <ArrowUpRight size={14} aria-hidden="true" />
+              </a>
+              <a
+                href={portfolioData.profile.instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span>{portfolioData.profile.instagramHandle}</span>
+                <ArrowUpRight size={14} aria-hidden="true" />
+              </a>
+            </div>
+          </m.div>
+
+          <m.form
+            className="contact-form-card"
+            onSubmit={handleSubmit}
+            noValidate
+            initial={{ opacity: 0, y: 14 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '-40px' }}
+            transition={{ duration: 0.45, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
+          >
             <div className="field-group">
               <label htmlFor="contact-name">Nama</label>
               <input
@@ -113,6 +163,7 @@ export function ContactSection() {
                 className="field-input"
                 type="text"
                 autoComplete="name"
+                placeholder="Nama Anda"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 aria-invalid={Boolean(errors.name)}
@@ -135,6 +186,7 @@ export function ContactSection() {
                 type="email"
                 autoComplete="email"
                 inputMode="email"
+                placeholder="nama@domain.com"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 aria-invalid={Boolean(errors.email)}
@@ -155,6 +207,7 @@ export function ContactSection() {
                 id="contact-message"
                 className="field-textarea"
                 enterKeyHint="send"
+                placeholder="Tulis pesan atau detail proyek Anda..."
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
                 aria-invalid={Boolean(errors.message)}
@@ -178,7 +231,7 @@ export function ContactSection() {
                 )}
                 <span>{feedback.text}</span>
                 {feedback.type === 'error' && (
-                  <a href={mailtoHref}>Buka email dengan pesan ini</a>
+                  <a href={mailtoHref}>Buka email</a>
                 )}
               </div>
             )}
@@ -211,34 +264,8 @@ export function ContactSection() {
                 )}
                 {sendStage === 'idle' && <span>Kirim pesan</span>}
               </MagneticButton>
-
-              <button type="button" className="btn-text" onClick={handleCopyEmail}>
-                {copiedEmail ? 'Email disalin' : 'Salin email'}
-              </button>
-
-              <a href={mailtoHref} className="btn-text">
-                Buka aplikasi email
-              </a>
             </div>
-          </form>
-
-          <div className="contact-links">
-            <a href={`mailto:${portfolioData.profile.email}`}>{portfolioData.profile.email}</a>
-            <a
-              href={portfolioData.profile.githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              {portfolioData.profile.githubHandle}
-            </a>
-            <a
-              href={portfolioData.profile.instagramUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              {portfolioData.profile.instagramHandle}
-            </a>
-          </div>
+          </m.form>
         </div>
       </div>
     </section>

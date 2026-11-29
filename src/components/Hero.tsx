@@ -1,15 +1,10 @@
 import { Download } from 'lucide-react';
 import { m } from 'motion/react';
 import { portfolioData } from '../data/portfolio';
-import { useMotionPrefs } from './MotionProvider';
 import { ParticleField } from './ParticleField';
 import { DrawnRule } from './AnimatedMotionPrimitives';
 
 export function Hero() {
-  const { motionLevel } = useMotionPrefs();
-  const isFull = motionLevel === 'full';
-  const canAnimate = motionLevel !== 'none';
-
   return (
     <section id="top" className="hero-section">
       <ParticleField attractor={null} />
@@ -25,9 +20,9 @@ export function Hero() {
               <span className="name-mask">
                 <m.span
                   className="name-line"
-                  initial={isFull ? { y: '100%' } : false}
+                  initial={{ y: '100%' }}
                   animate={{ y: '0%' }}
-                  transition={{ duration: isFull ? 0.7 : 0, ease: [0.16, 1, 0.3, 1] }}
+                  transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
                 >
                   {portfolioData.profile.nameLine1}
                 </m.span>
@@ -35,11 +30,11 @@ export function Hero() {
               <span className="name-mask">
                 <m.span
                   className="name-line"
-                  initial={isFull ? { y: '100%' } : false}
+                  initial={{ y: '100%' }}
                   animate={{ y: '0%' }}
                   transition={{
-                    duration: isFull ? 0.7 : 0,
-                    delay: isFull ? 0.09 : 0,
+                    duration: 0.7,
+                    delay: 0.09,
                     ease: [0.16, 1, 0.3, 1],
                   }}
                 >
@@ -57,15 +52,11 @@ export function Hero() {
 
           <m.figure
             className="hero-portrait-frame"
-            initial={
-              canAnimate
-                ? { clipPath: 'inset(0% 0% 100% 0%)', opacity: 0.4 }
-                : false
-            }
+            initial={{ clipPath: 'inset(0% 0% 100% 0%)', opacity: 0.4 }}
             animate={{ clipPath: 'inset(0% 0% 0% 0%)', opacity: 1 }}
             transition={{
-              duration: isFull ? 0.75 : canAnimate ? 0.3 : 0,
-              delay: isFull ? 0.12 : 0,
+              duration: 0.75,
+              delay: 0.12,
               ease: [0.16, 1, 0.3, 1],
             }}
           >

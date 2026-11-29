@@ -4,10 +4,7 @@ import { useMotionPrefs } from './MotionProvider';
 
 /** M6: Section heading revealed per word from mask (60ms stagger) with real word spaces */
 export function SectionHeading({ id, text }: { id: string; text: string }) {
-  const { motionLevel } = useMotionPrefs();
   const words = text.split(' ');
-  const isFull = motionLevel === 'full';
-  const canReveal = motionLevel !== 'none';
 
   return (
     <h2 id={id} className="section-heading">
@@ -17,12 +14,12 @@ export function SectionHeading({ id, text }: { id: string; text: string }) {
           <span className="word-mask">
             <m.span
               className="word-inner"
-              initial={canReveal ? { y: '105%' } : false}
+              initial={{ y: '105%' }}
               whileInView={{ y: '0%' }}
               viewport={{ once: true, margin: '-40px' }}
               transition={{
-                duration: canReveal ? (isFull ? 0.5 : 0.24) : 0,
-                delay: isFull ? Math.min(idx * 0.06, 0.5) : 0,
+                duration: 0.5,
+                delay: Math.min(idx * 0.06, 0.5),
                 ease: [0.16, 1, 0.3, 1],
               }}
             >
@@ -37,22 +34,19 @@ export function SectionHeading({ id, text }: { id: string; text: string }) {
 
 /** M7: Divider line drawn from left to right (scaleX 0 -> 1, 600ms, once) */
 export function DrawnRule() {
-  const { motionLevel } = useMotionPrefs();
-  const canAnimate = motionLevel !== 'none';
-
   return (
     <m.div
       className="drawn-rule"
       aria-hidden="true"
-      initial={canAnimate ? { scaleX: 0 } : false}
+      initial={{ scaleX: 0 }}
       whileInView={{ scaleX: 1 }}
       viewport={{ once: true, margin: '-30px' }}
-      transition={{ duration: canAnimate ? 0.6 : 0, ease: [0.2, 0, 0, 1] }}
+      transition={{ duration: 0.6, ease: [0.2, 0, 0, 1] }}
     />
   );
 }
 
-/** M9: Primary button with soft spring magnetic pull (<= 8px, pointer: fine, full mode) */
+/** M9: Primary button with soft spring magnetic pull (<= 8px, pointer: fine) */
 export function MagneticButton({
   children,
   className = 'btn-primary',
@@ -66,9 +60,9 @@ export function MagneticButton({
   disabled?: boolean;
   onClick?: () => void;
 }) {
-  const { motionLevel, supportsFinePointer } = useMotionPrefs();
+  const { supportsFinePointer } = useMotionPrefs();
   const [offset, setOffset] = useState({ x: 0, y: 0 });
-  const active = motionLevel === 'full' && supportsFinePointer && !disabled;
+  const active = supportsFinePointer && !disabled;
 
   function onMove(e: MouseEvent<HTMLButtonElement>) {
     if (!active) return;

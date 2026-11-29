@@ -1,5 +1,5 @@
 import { portfolioData } from './data/portfolio';
-import { MotionLevel, MotionProvider, useMotionPrefs } from './components/MotionProvider';
+import { MotionProvider } from './components/MotionProvider';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { ProjectList } from './components/ProjectList';
@@ -7,15 +7,7 @@ import { Experience } from './components/Experience';
 import { ContactSection } from './components/ContactSection';
 import { BrandLogo } from './components/BrandLogo';
 
-const motionChoices: { value: MotionLevel; label: string }[] = [
-  { value: 'full', label: 'Penuh' },
-  { value: 'lite', label: 'Ringan' },
-  { value: 'none', label: 'Mati' },
-];
-
 function PortfolioShell() {
-  const { motionLevel, setMotionLevel } = useMotionPrefs();
-
   return (
     <>
       <Navbar />
@@ -36,23 +28,22 @@ function PortfolioShell() {
             </span>
           </span>
 
-          <div
-            className="motion-switch-group"
-            role="group"
-            aria-label="Pengaturan gerak"
-            data-nsd-proposed="true"
-          >
-            {motionChoices.map((choice) => (
-              <button
-                key={choice.value}
-                type="button"
-                className="motion-switch-btn"
-                aria-pressed={motionLevel === choice.value}
-                onClick={() => setMotionLevel(choice.value)}
-              >
-                {choice.label}
-              </button>
-            ))}
+          <div className="footer-links">
+            <a
+              href={portfolioData.profile.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              GitHub
+            </a>
+            <a
+              href={portfolioData.profile.instagramUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Instagram
+            </a>
+            <a href={`mailto:${portfolioData.profile.email}`}>Email</a>
           </div>
         </div>
       </footer>

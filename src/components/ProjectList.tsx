@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { AnimatePresence, m } from 'motion/react';
 import { portfolioData, ProjectItem } from '../data/portfolio';
-import { useMotionPrefs } from './MotionProvider';
 import { Curtain } from './Curtain';
 import { SectionHeading } from './AnimatedMotionPrimitives';
 
@@ -43,15 +42,11 @@ function FeaturedVisual({ project }: { project: ProjectItem }) {
 }
 
 export function ProjectList() {
-  const { motionLevel } = useMotionPrefs();
   const [featuredId, setFeaturedId] = useState<string>(portfolioData.projects[0].id);
 
   const featuredProject =
     portfolioData.projects.find((p) => p.id === featuredId) ?? portfolioData.projects[0];
   const secondaryProjects = portfolioData.projects.filter((p) => p.id !== featuredProject.id);
-
-  const canAnimate = motionLevel !== 'none';
-  const useFlip = motionLevel === 'full';
 
   return (
     <Curtain>
@@ -68,10 +63,10 @@ export function ProjectList() {
             <m.article
               key={featuredProject.id}
               className="featured-card"
-              initial={canAnimate ? { opacity: 0, y: 10 } : false}
+              initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={canAnimate ? { opacity: 0, y: -8 } : undefined}
-              transition={{ duration: canAnimate ? 0.28 : 0, ease: [0.16, 1, 0.3, 1] }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
             >
               <div className="featured-left">
                 <p className="project-plain-meta">
@@ -115,10 +110,8 @@ export function ProjectList() {
             {secondaryProjects.map((project) => (
               <m.article
                 key={project.id}
-                layout={useFlip ? 'position' : false}
-                transition={
-                  useFlip ? { duration: 0.42, ease: [0.2, 0, 0, 1] } : { duration: 0 }
-                }
+                layout="position"
+                transition={{ duration: 0.42, ease: [0.2, 0, 0, 1] }}
                 className="secondary-card"
               >
                 <button

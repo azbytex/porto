@@ -188,7 +188,7 @@ export const portfolioData = {
     },
     {
       period: '2023 — 2026',
-      role: 'Rekayasa Perangkat Lunak (Nilai Akhir: 85.79)',
+      role: 'Rekayasa Perangkat Lunak',
       org: 'SMK Negeri 1 Tanjung Pandan, Belitung · Peserta LKS Nasional Web Technology',
       description:
         'Menempuh jurusan Rekayasa Perangkat Lunak dan mewakili sekolah pada Lomba Kompetensi Siswa (LKS) Nasional bidang Web Technology; membangun sistem POS kedai kopi, portal berita lokal, dan sistem manajemen servis perangkat IT.',
