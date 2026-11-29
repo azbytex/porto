@@ -1,8 +1,11 @@
 export type RoleId = 'frontend' | 'backend' | 'fullstack' | 'freelance';
+export type SignalColorKey = 'amber' | 'teal' | 'lime' | 'hijau';
 
 export interface RoleMatchOption {
   id: RoleId;
   label: string;
+  color: SignalColorKey;
+  signalHex: string;
   needs: string[];
   matchedProjectIds: string[];
   proofSummary: string[];
@@ -16,6 +19,11 @@ export interface ProjectItem {
   title: string;
   category: string;
   year: string;
+  color: SignalColorKey;
+  signalHex: string;
+  accentLight: string;
+  accentDark: string;
+  matchesRoles: RoleId[];
   summary: string;
   problem: string;
   approach: string;
@@ -31,7 +39,15 @@ export interface ExperienceItem {
   role: string;
   org: string;
   description: string;
+  active?: boolean;
 }
+
+export const SIGNAL_COLORS: Record<SignalColorKey, string> = {
+  hijau: '#4CE3A0',
+  teal: '#56D2DF',
+  lime: '#BBE26E',
+  amber: '#F1BA4B',
+};
 
 export const portfolioData = {
   profile: {
@@ -41,8 +57,8 @@ export const portfolioData = {
     handle: 'azbytex',
     pitch:
       'Mahasiswa S1 Sistem Informasi di UNIKOM Bandung yang membangun aplikasi web, PWA, dan otomasi perangkat lunak.',
-    bio: 'Saya terbiasa mengerjakan produk dari antarmuka hingga integrasi data. Saat ini mendalami JavaScript, TypeScript, React, Flutter/Dart, PHP/Laravel, Python, dan Kotlin melalui proyek-proyek terbuka di GitHub.',
-    statusProposal: 'Usulan status: mencari peluang magang & kolaborasi proyek di Bandung atau remote.',
+    bio: 'Saya mengerjakan produk dari antarmuka hingga integrasi data. Saat ini mendalami JavaScript, TypeScript, React, Flutter/Dart, PHP/Laravel, Python, dan Kotlin melalui repositori terbuka di GitHub.',
+    statusProposal: 'Usulan status: terbuka untuk magang atau kolaborasi proyek mulai semester ini.',
     location: 'Bandung, Indonesia',
     email: 'azkamv4@gmail.com',
     githubHandle: 'github.com/azbytex',
@@ -54,10 +70,12 @@ export const portfolioData = {
     {
       id: 'frontend',
       label: 'Magang Frontend',
+      color: 'amber',
+      signalHex: SIGNAL_COLORS.amber,
       needs: [
         'Antarmuka web responsif dengan HTML, CSS, JavaScript, dan TypeScript',
-        'Interaksi browser langsung seperti kamera, canvas, dan kontrol media',
-        'Struktur komponen yang rapi, aksesibel, dan mudah dirawat',
+        'Interaksi langsung di browser seperti kamera, canvas, dan kontrol media',
+        'Struktur komponen rapi yang nyaman dipakai di layar ponsel',
       ],
       matchedProjectIds: ['fotokan', 'slonest'],
       proofSummary: [
@@ -67,15 +85,17 @@ export const portfolioData = {
       stackSentence:
         'Tumpukan relevan: HTML5, CSS3, JavaScript, TypeScript, React, Figma, dan Flutter/Dart.',
       messageTemplate:
-        'Halo Azka, saya sedang mencari kandidat Magang Frontend dan tertarik melihat proyek Fotokan serta Slonest.',
+        'Halo Azka, saya mencari kandidat Magang Frontend dan tertarik melihat proyek Fotokan serta Slonest.',
     },
     {
       id: 'backend',
       label: 'Magang Backend / API',
+      color: 'teal',
+      signalHex: SIGNAL_COLORS.teal,
       needs: [
         'Sinkronisasi real-time antar perangkat dan pengelolaan alur data',
         'Layanan web atau skrip otomasi dengan Python, Node.js, atau PHP/Laravel',
-        'Integrasi AI/visi komputer serta deployment yang siap dipakai',
+        'Integrasi model visi komputer serta deployment yang siap diakses',
       ],
       matchedProjectIds: ['slonest', 'xvoid'],
       proofSummary: [
@@ -85,15 +105,17 @@ export const portfolioData = {
       stackSentence:
         'Tumpukan relevan: Node.js, Socket.IO, Python, PHP, Laravel, dan REST API.',
       messageTemplate:
-        'Halo Azka, saya mencari kandidat Magang Backend / API dan ingin berdiskusi tentang proyek Slonest serta X-Void Hub.',
+        'Halo Azka, saya mencari kandidat Magang Backend / API dan ingin berdiskusi tentang Slonest serta X-Void Hub.',
     },
     {
       id: 'fullstack',
       label: 'Magang Fullstack',
+      color: 'lime',
+      signalHex: SIGNAL_COLORS.lime,
       needs: [
         'Menghubungkan antarmuka pengguna dengan logika server atau real-time',
         'Memahami siklus lengkap dari perancangan sistem hingga rilis online',
-        'Fleksibel bekerja lintas web dan perangkat mobile',
+        'Fleksibel membangun solusi lintas web dan perangkat mobile',
       ],
       matchedProjectIds: ['slonest', 'xvoid', 'vision-app'],
       proofSummary: [
@@ -104,15 +126,17 @@ export const portfolioData = {
       stackSentence:
         'Tumpukan relevan: JavaScript, TypeScript, React, Node.js, Python, PHP/Laravel, dan Kotlin.',
       messageTemplate:
-        'Halo Azka, kami membuka posisi Magang Fullstack dan tertarik pada portofolio Slonest, X-Void Hub, serta Vision App.',
+        'Halo Azka, kami membuka posisi Magang Fullstack dan tertarik pada proyek Slonest, X-Void Hub, serta Vision App.',
     },
     {
       id: 'freelance',
       label: 'Proyek web (freelance)',
+      color: 'hijau',
+      signalHex: SIGNAL_COLORS.hijau,
       needs: [
-        'Website atau aplikasi web yang bisa langsung dicoba oleh pengguna',
+        'Website atau aplikasi web yang langsung bisa dicoba oleh pengguna',
         'Tampilan bersih yang terbaca baik di ponsel maupun desktop',
-        'Komunikasi jelas dari tahap rancangan Figma hingga publish',
+        'Alur pengerjaan terstruktur dari rancangan Figma hingga tayang',
       ],
       matchedProjectIds: ['fotokan', 'xvoid'],
       proofSummary: [
@@ -122,7 +146,7 @@ export const portfolioData = {
       stackSentence:
         'Tumpukan relevan: HTML5, CSS3, JavaScript, TypeScript, React, Figma, dan Laravel.',
       messageTemplate:
-        'Halo Azka, saya ingin berdiskusi mengenai pembuatan proyek web dan tertarik melihat Fotokan serta X-Void Hub.',
+        'Halo Azka, saya ingin berdiskusi mengenai pembuatan proyek web dan tertarik pada Fotokan serta X-Void Hub.',
     },
   ] satisfies RoleMatchOption[],
   projects: [
@@ -132,6 +156,11 @@ export const portfolioData = {
       title: 'Slonest — Digital Wellbeing PWA',
       category: 'PWA / Real-time',
       year: '2026',
+      color: 'teal',
+      signalHex: SIGNAL_COLORS.teal,
+      accentLight: '#007481',
+      accentDark: '#AED4D9',
+      matchesRoles: ['frontend', 'backend', 'fullstack'],
       summary:
         'Aplikasi PWA dua layar untuk Ibu dan anak (6–12 tahun) yang mengajak anak jeda dari layar menuju eksplorasi dunia nyata.',
       problem:
@@ -150,6 +179,11 @@ export const portfolioData = {
       title: 'Fotokan — PhotoBooth Online',
       category: 'Web App',
       year: '2026',
+      color: 'amber',
+      signalHex: SIGNAL_COLORS.amber,
+      accentLight: '#8C5700',
+      accentDark: '#DEC9A7',
+      matchesRoles: ['frontend', 'freelance'],
       summary:
         'Photobooth online di browser untuk foto sendiri atau berdua dari perangkat masing-masing, lalu mengunduh strip foto.',
       problem:
@@ -158,7 +192,7 @@ export const portfolioData = {
         'Membangun kontrol kamera depan/belakang, mode cermin, timer 3/5/10 detik dengan efek flash dan suara shutter, serta ekspor strip dan kolase 2×2 / 2×3.',
       proof:
         'Kode sumber TypeScript dipublikasikan di GitHub beserta dokumentasi fitur lengkap di README.',
-      isSample: true,
+      isSample: false,
       stack: ['TypeScript', 'Camera API', 'HTML5 Canvas'],
       repoUrl: 'https://github.com/azbytex/Fotokan-PhotoBooth-Online',
     },
@@ -168,6 +202,11 @@ export const portfolioData = {
       title: 'X-Void Hub — Web Platform',
       category: 'Web Hub',
       year: '2026',
+      color: 'lime',
+      signalHex: SIGNAL_COLORS.lime,
+      accentLight: '#507000',
+      accentDark: '#C4D3AC',
+      matchesRoles: ['backend', 'fullstack', 'freelance'],
       summary:
         'Web hub resmi dan platform terpusat untuk ekosistem X-Void di bidang intelligence, OSINT, security, dan tooling.',
       problem:
@@ -187,6 +226,11 @@ export const portfolioData = {
       title: 'Vision App — Camera Tracking Automation',
       category: 'Android / Kotlin',
       year: '2026',
+      color: 'hijau',
+      signalHex: SIGNAL_COLORS.hijau,
+      accentLight: '#007C47',
+      accentDark: '#ADD8C1',
+      matchesRoles: ['fullstack'],
       summary:
         'Aplikasi Android berbasis Kotlin untuk otomasi pelacakan kamera (Camera Tracking Automation).',
       problem:
@@ -207,6 +251,7 @@ export const portfolioData = {
       org: 'Universitas Komputer Indonesia (UNIKOM), Bandung',
       description:
         'Menjalani studi S1 Sistem Informasi dengan fokus pada analisis sistem, perancangan antarmuka, basis data, dan pengembangan perangkat lunak.',
+      active: true,
     },
     {
       period: '2022 — Sekarang',

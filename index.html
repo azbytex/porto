@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="id">
+<html lang="id" data-motion="full" data-theme="light">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#F3F4EE" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0D120E" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#F5F8F2" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#191C16" media="(prefers-color-scheme: dark)" />
     <title>Azka Marta Viqar — Portofolio</title>
     <meta
       name="description"
@@ -25,10 +25,37 @@
       href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
+    <script>
+      (function () {
+        var root = document.documentElement;
+        try {
+          var savedTheme = localStorage.getItem('azka-theme');
+          var sysDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          root.setAttribute('data-theme', savedTheme === 'dark' || savedTheme === 'light' ? savedTheme : sysDark ? 'dark' : 'light');
+
+          var savedMotion = localStorage.getItem('azka-motion');
+          if (savedMotion === 'full' || savedMotion === 'lite' || savedMotion === 'none') {
+            root.setAttribute('data-motion', savedMotion);
+            return;
+          }
+        } catch (e) {}
+
+        var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reduce) {
+          root.setAttribute('data-motion', 'none');
+          return;
+        }
+        var conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+        var saveData = conn && conn.saveData;
+        var lowMem = typeof navigator.deviceMemory === 'number' && navigator.deviceMemory <= 2;
+        var lowCpu = typeof navigator.hardwareConcurrency === 'number' && navigator.hardwareConcurrency <= 4;
+        root.setAttribute('data-motion', saveData || lowMem || lowCpu ? 'lite' : 'full');
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>
-    <noscript>Aktifkan JavaScript untuk melihat interaksi pencocokan peran, atau buka langsung bagian proyek dan kontak di bawah.</noscript>
+    <noscript>Aktifkan JavaScript untuk melihat interaksi pencocokan peran dan animasi. Seluruh proyek dan tautan kontak tetap tersedia.</noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

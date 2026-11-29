@@ -1,6 +1,8 @@
-import { FormEvent, useEffect, useState } from 'react';
-import { AlertCircle } from 'lucide-react';
+import { FormEvent, MouseEvent, useEffect, useState } from 'react';
+import { AlertCircle, Check, Copy } from 'lucide-react';
+import { m } from 'motion/react';
 import { portfolioData } from '../data/portfolio';
+import { useMotionPrefs } from './MotionProvider';
 
 interface ContactSectionProps {
   prefilledMessage: string;
@@ -12,16 +14,20 @@ interface FieldErrors {
   message?: string;
 }
 
+type SendStage = 'idle' | 'sending' | 'sent';
+
 export function ContactSection({ prefilledMessage }: ContactSectionProps) {
+  const { motionLevel, supportsFinePointer } = useMotionPrefs();
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [message, setMessage] = useState(prefilledMessage);
   const [copiedEmail, setCopiedEmail] = useState(false);
-  const [submitting, setSubmitting] = useState(false);
+  const [sendStage, setSendStage] = useState<SendStage>('idle');
   const [errors, setErrors] = useState<FieldErrors>({});
   const [feedback, setFeedback] = useState<{ type: 'success' | 'error'; text: string } | null>(
     null
   );
+  const [magnet, setMagnet] = useState({ x: 0, y: 0 });
 
   useEffect(() => {
     if (prefilledMessage) {
@@ -49,6 +55,18 @@ export function ContactSection({ prefilledMessage }: ContactSectionProps) {
     window.setTimeout(() => setCopiedEmail(false), 2000);
   }
 
+  function handleMagnetMove(e: MouseEvent<HTMLButtonElement>) {
+    if (motionLevel !== 'full' || !supportsFinePointer || sendStage !== 'idle') return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    const dx = ((e.clientX - (rect.left + rect.width / 2)) / (rect.width / 2)) * 8;
+    const dy = ((e.clientY - (rect.top + rect.height / 2)) / (rect.height / 2)) * 6;
+    setMagnet({ x: Math.max(-8, Math.min(8, dx)), y: Math.max(-6, Math.min(6, dy)) });
+  }
+
+  function resetMagnet() {
+    setMagnet({ x: 0, y: 0 });
+  }
+
   const mailtoHref = `mailto:${portfolioData.profile.email}?subject=${encodeURIComponent(
     'Kontak dari Portofolio'
   )}&body=${encodeURIComponent(message.trim())}`;
@@ -63,7 +81,8 @@ export function ContactSection({ prefilledMessage }: ContactSectionProps) {
       return;
     }
 
-    setSubmitting(true);
+    setSendStage('sending');
+    resetMagnet();
     try {
       const response = await fetch('/api/contact', {
         method: 'POST',
@@ -76,6 +95,7 @@ export function ContactSection({ prefilledMessage }: ContactSectionProps) {
       });
 
       if (response.ok) {
+        setSendStage('sent');
         setFeedback({
           type: 'success',
           text: 'Pesan terkirim. Terima kasih sudah menghubungi.',
@@ -84,43 +104,66 @@ export function ContactSection({ prefilledMessage }: ContactSectionProps) {
         setEmail('');
         setMessage('');
         setErrors({});
+        window.setTimeout(() => setSendStage('idle'), 2000);
       } else {
+        setSendStage('idle');
         setFeedback({
           type: 'error',
           text: `Pesan belum terkirim. Periksa sambungan, atau tulis langsung ke ${portfolioData.profile.email}.`,
         });
       }
     } catch {
+      setSendStage('idle');
       setFeedback({
         type: 'error',
         text: `Pesan belum terkirim. Periksa sambungan, atau tulis langsung ke ${portfolioData.profile.email}.`,
       });
-    } finally {
-      setSubmitting(false);
     }
   }
 
+  const titleWords = ['Mari', 'bicara.'];
+
   return (
-    <section id="kontak" className="content-section" aria-labelledby="kontak-heading">
+    <section id="kontak" className="contact-section" aria-labelledby="kontak-heading">
       <div className="container">
         <h2 id="kontak-heading" className="section-heading">
-          Hubungi saya.
+          {titleWords.map((word, idx) => (
+            <m.span
+              key={word}
+              style={{ display: 'inline-block', marginRight: '0.25em' }}
+              initial={motionLevel === 'none' ? false : { opacity: 0, y: 14 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-40px' }}
+              transition={{
+                duration: motionLevel === 'none' ? 0 : 0.28,
+                delay: motionLevel === 'full' ? idx * 0.08 : 0,
+              }}
+            >
+              {word}
+            </m.span>
+          ))}
         </h2>
 
         <div className="contact-wrap">
           <form className="contact-form" onSubmit={handleSubmit} noValidate>
-            <div className="field-group">
-              <label htmlFor="contact-name">Nama</label>
-              <input
-                id="contact-name"
-                className="field-input"
-                type="text"
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                aria-invalid={Boolean(errors.name)}
-                aria-describedby={errors.name ? 'error-name' : undefined}
-                required
-              />
+            <div className={`m14-field ${errors.name ? 'has-error' : ''}`}>
+              <label htmlFor="contact-name" className="m14-label">
+                Nama
+              </label>
+              <div className="m14-input-box">
+                <input
+                  id="contact-name"
+                  className="field-input"
+                  type="text"
+                  autoComplete="name"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  aria-invalid={Boolean(errors.name)}
+                  aria-describedby={errors.name ? 'error-name' : undefined}
+                  required
+                />
+                <span className="m14-underline" aria-hidden="true" />
+              </div>
               {errors.name && (
                 <p id="error-name" className="field-error">
                   <AlertCircle size={15} aria-hidden="true" />
@@ -129,18 +172,25 @@ export function ContactSection({ prefilledMessage }: ContactSectionProps) {
               )}
             </div>
 
-            <div className="field-group">
-              <label htmlFor="contact-email">Email</label>
-              <input
-                id="contact-email"
-                className="field-input"
-                type="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                aria-invalid={Boolean(errors.email)}
-                aria-describedby={errors.email ? 'error-email' : undefined}
-                required
-              />
+            <div className={`m14-field ${errors.email ? 'has-error' : ''}`}>
+              <label htmlFor="contact-email" className="m14-label">
+                Email
+              </label>
+              <div className="m14-input-box">
+                <input
+                  id="contact-email"
+                  className="field-input"
+                  type="email"
+                  autoComplete="email"
+                  inputMode="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  aria-invalid={Boolean(errors.email)}
+                  aria-describedby={errors.email ? 'error-email' : undefined}
+                  required
+                />
+                <span className="m14-underline" aria-hidden="true" />
+              </div>
               {errors.email && (
                 <p id="error-email" className="field-error">
                   <AlertCircle size={15} aria-hidden="true" />
@@ -149,17 +199,23 @@ export function ContactSection({ prefilledMessage }: ContactSectionProps) {
               )}
             </div>
 
-            <div className="field-group">
-              <label htmlFor="contact-message">Pesan</label>
-              <textarea
-                id="contact-message"
-                className="field-textarea"
-                value={message}
-                onChange={(e) => setMessage(e.target.value)}
-                aria-invalid={Boolean(errors.message)}
-                aria-describedby={errors.message ? 'error-message' : undefined}
-                required
-              />
+            <div className={`m14-field ${errors.message ? 'has-error' : ''}`}>
+              <label htmlFor="contact-message" className="m14-label">
+                Pesan
+              </label>
+              <div className="m14-input-box">
+                <textarea
+                  id="contact-message"
+                  className="field-textarea"
+                  enterKeyHint="send"
+                  value={message}
+                  onChange={(e) => setMessage(e.target.value)}
+                  aria-invalid={Boolean(errors.message)}
+                  aria-describedby={errors.message ? 'error-message' : undefined}
+                  required
+                />
+                <span className="m14-underline" aria-hidden="true" />
+              </div>
               {errors.message && (
                 <p id="error-message" className="field-error">
                   <AlertCircle size={15} aria-hidden="true" />
@@ -181,12 +237,48 @@ export function ContactSection({ prefilledMessage }: ContactSectionProps) {
             )}
 
             <div className="form-actions">
-              <button type="submit" className="btn-primary" disabled={submitting}>
-                {submitting ? 'Mengirim…' : 'Kirim pesan'}
-              </button>
+              {/* M10 Send button morph + fine pointer magnetic pull */}
+              <m.button
+                type="submit"
+                className="btn-primary m10-btn"
+                disabled={sendStage === 'sending'}
+                onMouseMove={handleMagnetMove}
+                onMouseLeave={resetMagnet}
+                animate={
+                  motionLevel === 'full'
+                    ? {
+                        x: magnet.x,
+                        y: magnet.y,
+                        clipPath:
+                          sendStage === 'sending' || sendStage === 'sent'
+                            ? 'inset(0% 34% 0% 34% round 99px)'
+                            : 'inset(0% 0% 0% 0% round 4px)',
+                      }
+                    : undefined
+                }
+                transition={{ duration: motionLevel === 'full' ? 0.24 : 0 }}
+              >
+                {sendStage === 'sending' && <span className="m10-spinner" aria-label="Mengirim" />}
+                {sendStage === 'sent' && (
+                  <svg className="m10-check" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <path
+                      d="M4 10.5L8.2 14.5L16 6"
+                      stroke="currentColor"
+                      strokeWidth="2.2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                )}
+                {sendStage === 'idle' && <span>Kirim pesan</span>}
+              </m.button>
+
+              {/* M11 Copy <-> Check icon */}
               <button type="button" className="btn-text" onClick={handleCopyEmail}>
-                {copiedEmail ? 'Email disalin' : 'Salin email'}
+                {copiedEmail ? <Check size={16} aria-hidden="true" /> : <Copy size={16} aria-hidden="true" />}
+                <span>{copiedEmail ? 'Email disalin' : 'Salin email'}</span>
               </button>
+
               <a href={mailtoHref} className="btn-text">
                 Buka aplikasi email
               </a>
