@@ -3,12 +3,11 @@ import { m, useScroll, useTransform } from 'motion/react';
 import { useMotionPrefs } from './MotionProvider';
 
 /**
- * M5: Tirai bagian Proyek yang terhubung gulir.
- * - Pada mode Mix (default): tirai gelap menutup Hero putih.
- * - Pada mode Terang/Gelap: permukaan selaras dengan tema aktif.
+ * M5: Tirai bagian Proyek yang terhubung gulir pada perangkat pointer halus (desktop).
+ * Pada perangkat sentuh/HP tetap statis agar scroll tetap 60fps tanpa repaint lag.
  */
 export function Curtain({ children }: { children: ReactNode }) {
-  const { motionLevel } = useMotionPrefs();
+  const { supportsFinePointer } = useMotionPrefs();
   const ref = useRef<HTMLDivElement>(null);
 
   const { scrollYProgress } = useScroll({
@@ -27,7 +26,7 @@ export function Curtain({ children }: { children: ReactNode }) {
       ref={ref}
       data-surface="curtain"
       className="curtain-section"
-      style={motionLevel === 'full' ? { clipPath } : undefined}
+      style={supportsFinePointer ? { clipPath } : undefined}
     >
       {children}
     </m.div>

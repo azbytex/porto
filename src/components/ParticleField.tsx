@@ -34,7 +34,7 @@ export function ParticleField({ attractor }: ParticleFieldProps) {
   }, [attractor]);
 
   useEffect(() => {
-    if (motionLevel !== 'full') return;
+    if (motionLevel !== 'full' || !supportsFinePointer) return;
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
@@ -212,7 +212,7 @@ export function ParticleField({ attractor }: ParticleFieldProps) {
     };
   }, [motionLevel, theme, supportsFinePointer]);
 
-  if (motionLevel !== 'full') {
+  if (motionLevel !== 'full' || !supportsFinePointer) {
     return null;
   }
 

@@ -10,10 +10,13 @@ function FeaturedVisual({ project }: { project: ProjectItem }) {
     return (
       <div className="featured-visual is-image">
         <img
-          src="/projects/slonest.png"
+          src="/projects/slonest.jpg"
           alt="Pratinjau aplikasi Slonest dari README GitHub"
           className="featured-visual-img"
+          width={960}
+          height={640}
           loading="lazy"
+          decoding="async"
         />
       </div>
     );
@@ -23,10 +26,13 @@ function FeaturedVisual({ project }: { project: ProjectItem }) {
     return (
       <div className="featured-visual is-image">
         <img
-          src="/projects/xvoid.png"
+          src="/projects/xvoid.jpg"
           alt="Pratinjau platform X-Void Hub dari README GitHub"
           className="featured-visual-img"
+          width={960}
+          height={640}
           loading="lazy"
+          decoding="async"
         />
       </div>
     );
