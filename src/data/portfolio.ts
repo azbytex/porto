@@ -1,171 +1,226 @@
-export type ProjectCategory = 'Semua' | 'Fullstack' | 'Frontend' | 'Mobile & Automation';
+export type RoleId = 'frontend' | 'backend' | 'fullstack' | 'freelance';
+
+export interface RoleMatchOption {
+  id: RoleId;
+  label: string;
+  needs: string[];
+  matchedProjectIds: string[];
+  proofSummary: string[];
+  stackSentence: string;
+  messageTemplate: string;
+}
 
 export interface ProjectItem {
   id: string;
+  number: string;
   title: string;
+  category: string;
   year: string;
-  category: Exclude<ProjectCategory, 'Semua'>;
   summary: string;
   problem: string;
-  solution: string;
-  highlights: string[];
+  approach: string;
+  proof: string;
+  isSample: boolean;
   stack: string[];
   repoUrl: string;
   liveUrl?: string;
 }
 
 export interface ExperienceItem {
+  period: string;
   role: string;
   org: string;
-  period: string;
   description: string;
-}
-
-export interface TechGroup {
-  label: string;
-  items: string[];
 }
 
 export const portfolioData = {
   profile: {
     name: 'Azka Marta Viqar',
-    initials: 'AM',
+    posterLine1: 'AZKA MARTA',
+    posterLine2: 'VIQAR',
     handle: 'azbytex',
-    role: 'Mahasiswa S1 Sistem Informasi · Software Developer',
-    university: 'Universitas Komputer Indonesia (UNIKOM)',
-    statusText: 'Terbuka untuk Kolaborasi & Peluang Proyek · Everyone has a chance',
+    pitch:
+      'Mahasiswa S1 Sistem Informasi di UNIKOM Bandung yang membangun aplikasi web, PWA, dan otomasi perangkat lunak.',
+    bio: 'Saya terbiasa mengerjakan produk dari antarmuka hingga integrasi data. Saat ini mendalami JavaScript, TypeScript, React, Flutter/Dart, PHP/Laravel, Python, dan Kotlin melalui proyek-proyek terbuka di GitHub.',
+    statusProposal: 'Usulan status: mencari peluang magang & kolaborasi proyek di Bandung atau remote.',
     location: 'Bandung, Indonesia',
     email: 'azkamv4@gmail.com',
-    headline: 'Membangun aplikasi web & produk digital yang rapi, cepat, dan berdampak.',
-    subheadline:
-      'Saya Azka Marta Viqar (azbytex), mahasiswa S1 Sistem Informasi di Universitas Komputer Indonesia (UNIKOM), Bandung. Aktif mengembangkan aplikasi web modern, PWA real-time, serta eksplorasi mobile dan otomasi perangkat lunak.',
-    aboutTitle: 'Belajar lewat karya nyata, dari web hingga mobile.',
-    aboutParagraph:
-      'Sebagai mahasiswa S1 Sistem Informasi di UNIKOM Bandung, saya memadukan pemahaman sistem informasi dengan praktik rekayasa perangkat lunak modern. Saya terbiasa membangun antarmuka dengan HTML, CSS, JavaScript, TypeScript, dan React, serta memperluas kemampuan ke Flutter/Dart, PHP/Laravel, Python, dan Kotlin.',
-    stats: [
-      { value: '9+', label: 'Repositori Publik' },
-      { value: 'UNIKOM', label: 'S1 Sistem Informasi' },
-      { value: 'Bandung', label: 'Indonesia' },
-    ],
-    socials: {
-      github: 'https://github.com/azbytex',
-      instagram: 'https://instagram.com/zkaraa___',
-    },
+    githubHandle: 'github.com/azbytex',
+    githubUrl: 'https://github.com/azbytex',
+    instagramHandle: 'instagram.com/zkaraa___',
+    instagramUrl: 'https://instagram.com/zkaraa___',
   },
-  techStack: [
+  roleOptions: [
     {
-      label: 'Frontend & Mobile',
-      items: ['HTML5', 'CSS3', 'JavaScript', 'TypeScript', 'React', 'Flutter', 'Dart', 'Figma'],
+      id: 'frontend',
+      label: 'Magang Frontend',
+      needs: [
+        'Antarmuka web responsif dengan HTML, CSS, JavaScript, dan TypeScript',
+        'Interaksi browser langsung seperti kamera, canvas, dan kontrol media',
+        'Struktur komponen yang rapi, aksesibel, dan mudah dirawat',
+      ],
+      matchedProjectIds: ['fotokan', 'slonest'],
+      proofSummary: [
+        'Fotokan — Studio photobooth berbasis browser (TypeScript, Camera API, Canvas)',
+        'Slonest — PWA dua layar dengan alur interaksi orang tua dan anak',
+      ],
+      stackSentence:
+        'Tumpukan relevan: HTML5, CSS3, JavaScript, TypeScript, React, Figma, dan Flutter/Dart.',
+      messageTemplate:
+        'Halo Azka, saya sedang mencari kandidat Magang Frontend dan tertarik melihat proyek Fotokan serta Slonest.',
     },
     {
-      label: 'Backend & Bahasa',
-      items: ['Node.js', 'PHP', 'Laravel', 'Python', 'Kotlin', 'Socket.IO'],
+      id: 'backend',
+      label: 'Magang Backend / API',
+      needs: [
+        'Sinkronisasi real-time antar perangkat dan pengelolaan alur data',
+        'Layanan web atau skrip otomasi dengan Python, Node.js, atau PHP/Laravel',
+        'Integrasi AI/visi komputer serta deployment yang siap dipakai',
+      ],
+      matchedProjectIds: ['slonest', 'xvoid'],
+      proofSummary: [
+        'Slonest — Sinkronisasi dua layar lewat Socket.IO dan integrasi YOLOv8n',
+        'X-Void Hub — Platform web Python yang terpasang di xvoid-hub.vercel.app',
+      ],
+      stackSentence:
+        'Tumpukan relevan: Node.js, Socket.IO, Python, PHP, Laravel, dan REST API.',
+      messageTemplate:
+        'Halo Azka, saya mencari kandidat Magang Backend / API dan ingin berdiskusi tentang proyek Slonest serta X-Void Hub.',
     },
     {
-      label: 'Cloud & Tooling',
-      items: ['Vercel', 'Git & GitHub', 'PWA', 'REST API'],
+      id: 'fullstack',
+      label: 'Magang Fullstack',
+      needs: [
+        'Menghubungkan antarmuka pengguna dengan logika server atau real-time',
+        'Memahami siklus lengkap dari perancangan sistem hingga rilis online',
+        'Fleksibel bekerja lintas web dan perangkat mobile',
+      ],
+      matchedProjectIds: ['slonest', 'xvoid', 'vision-app'],
+      proofSummary: [
+        'Slonest — PWA penuh untuk Ibu dan anak dengan Socket.IO & cerita AI',
+        'X-Void Hub — Web hub terpusat untuk ekosistem tools X-Void',
+        'Vision App — Aplikasi Android Kotlin untuk otomasi pelacakan kamera',
+      ],
+      stackSentence:
+        'Tumpukan relevan: JavaScript, TypeScript, React, Node.js, Python, PHP/Laravel, dan Kotlin.',
+      messageTemplate:
+        'Halo Azka, kami membuka posisi Magang Fullstack dan tertarik pada portofolio Slonest, X-Void Hub, serta Vision App.',
     },
-  ] satisfies TechGroup[],
+    {
+      id: 'freelance',
+      label: 'Proyek web (freelance)',
+      needs: [
+        'Website atau aplikasi web yang bisa langsung dicoba oleh pengguna',
+        'Tampilan bersih yang terbaca baik di ponsel maupun desktop',
+        'Komunikasi jelas dari tahap rancangan Figma hingga publish',
+      ],
+      matchedProjectIds: ['fotokan', 'xvoid'],
+      proofSummary: [
+        'Fotokan — Pengalaman web interaktif dengan ekspor strip foto siap unduh',
+        'X-Void Hub — Portal web ringkas yang langsung tayang online',
+      ],
+      stackSentence:
+        'Tumpukan relevan: HTML5, CSS3, JavaScript, TypeScript, React, Figma, dan Laravel.',
+      messageTemplate:
+        'Halo Azka, saya ingin berdiskusi mengenai pembuatan proyek web dan tertarik melihat Fotokan serta X-Void Hub.',
+    },
+  ] satisfies RoleMatchOption[],
   projects: [
     {
       id: 'slonest',
+      number: '01',
       title: 'Slonest — Digital Wellbeing PWA',
+      category: 'PWA / Real-time',
       year: '2026',
-      category: 'Fullstack',
       summary:
-        'Aplikasi PWA dua layar untuk Ibu dan anak (6–12 tahun) yang mengajak anak jeda dari layar tanpa drama menuju eksplorasi dunia nyata.',
+        'Aplikasi PWA dua layar untuk Ibu dan anak (6–12 tahun) yang mengajak anak jeda dari layar menuju eksplorasi dunia nyata.',
       problem:
-        'Membatasi waktu layar anak sering memicu konflik karena intervensi terasa kaku dan kurang melibatkan interaksi positif antara orang tua dan anak.',
-      solution:
-        'Membangun pengalaman dua layar real-time yang menyinkronkan perangkat Ibu dan anak lewat Socket.IO, deteksi objek YOLOv8n, cerita AI interaktif, serta Buku Kenangan.',
-      highlights: [
-        'Sinkronisasi real-time dua layar antara perangkat orang tua dan anak menggunakan Socket.IO',
-        'Integrasi computer vision (YOLOv8n) dan cerita AI untuk misi eksplorasi dunia nyata',
-        'Dikemas sebagai Progressive Web App (PWA) agar ringan diakses langsung dari browser mobile',
-      ],
+        'Membatasi waktu layar anak sering memicu penolakan ketika kontrol terasa sepihak dan tidak memberi kegiatan pengganti.',
+      approach:
+        'Menghubungkan perangkat Ibu dan anak secara real-time memakai Socket.IO, dipadukan deteksi objek YOLOv8n, cerita AI, serta Buku Kenangan.',
+      proof:
+        'Repositori frontend tersedia publik di GitHub sebagai aplikasi Progressive Web App (PWA) dua layar.',
+      isSample: true,
       stack: ['JavaScript', 'PWA', 'Socket.IO', 'YOLOv8n'],
       repoUrl: 'https://github.com/azbytex/slonest_frontend',
     },
     {
       id: 'fotokan',
+      number: '02',
       title: 'Fotokan — PhotoBooth Online',
+      category: 'Web App',
       year: '2026',
-      category: 'Frontend',
       summary:
-        'Aplikasi photobooth online berbasis web untuk foto sendiri atau berdua dengan teman dari perangkat masing-masing, lalu mengunduh hasilnya sebagai strip foto.',
+        'Photobooth online di browser untuk foto sendiri atau berdua dari perangkat masing-masing, lalu mengunduh strip foto.',
       problem:
-        'Mengabadikan momen ala photobooth bersama teman dari jarak jauh sulit dilakukan tanpa aplikasi berat atau perangkat studio khusus.',
-      solution:
-        'Merancang studio photobooth langsung di browser dengan kontrol kamera depan/belakang, mode cermin, timer 3/5/10 detik, efek flash, dan ekspor strip/kolase.',
-      highlights: [
-        'Kamera live dengan pergantian kamera depan/belakang serta mode cermin (mirror)',
-        'Timer 3, 5, atau 10 detik lengkap dengan suara shutter dan efek flash',
-        'Pilihan layout strip 2, 3, 4, dan 6 foto serta kolase 2 × 2 dan 2 × 3 siap unduh',
-      ],
-      stack: ['TypeScript', 'Camera API', 'HTML5 Canvas', 'Web App'],
+        'Mengambil foto bergaya photobooth bersama teman dari jarak jauh sulit dilakukan tanpa aplikasi tambahan atau studio fisik.',
+      approach:
+        'Membangun kontrol kamera depan/belakang, mode cermin, timer 3/5/10 detik dengan efek flash dan suara shutter, serta ekspor strip dan kolase 2×2 / 2×3.',
+      proof:
+        'Kode sumber TypeScript dipublikasikan di GitHub beserta dokumentasi fitur lengkap di README.',
+      isSample: true,
+      stack: ['TypeScript', 'Camera API', 'HTML5 Canvas'],
       repoUrl: 'https://github.com/azbytex/Fotokan-PhotoBooth-Online',
     },
     {
       id: 'xvoid',
+      number: '03',
       title: 'X-Void Hub — Web Platform',
+      category: 'Web Hub',
       year: '2026',
-      category: 'Fullstack',
       summary:
-        'Web hub resmi dan platform terpusat untuk ekosistem X-Void yang berfokus pada intelligence, OSINT, security, dan tooling.',
+        'Web hub resmi dan platform terpusat untuk ekosistem X-Void di bidang intelligence, OSINT, security, dan tooling.',
       problem:
-        'Utilitas dan informasi ekosistem X-Void membutuhkan satu portal terpusat yang cepat diakses dan mudah dinavigasi.',
-      solution:
-        'Mengembangkan platform hub web yang ringkas dan men-deploy-nya di Vercel agar dapat diakses dengan latensi rendah.',
-      highlights: [
-        'Menjadi gerbang utama dokumentasi dan layanan ekosistem X-Void',
-        'Terintegrasi dengan workflow deployment Vercel pada domain xvoid-hub.vercel.app',
-        'Struktur modular untuk pengembangan tools berbasis Python & web',
-      ],
-      stack: ['Python', 'Web Platform', 'OSINT / Security', 'Vercel'],
+        'Beragam utilitas dan informasi dalam ekosistem X-Void memerlukan satu pintu masuk web yang ringkas dan mudah diakses.',
+      approach:
+        'Menyiapkan portal terpusat berbasis Python dan web yang dapat langsung dibuka melalui tautan publik.',
+      proof:
+        'Sudah tayang langsung di xvoid-hub.vercel.app dan kode sumbernya tersedia di repositori GitHub.',
+      isSample: false,
+      stack: ['Python', 'Web Platform', 'OSINT / Security'],
       repoUrl: 'https://github.com/azbytex/project-xvoid',
       liveUrl: 'https://xvoid-hub.vercel.app/',
     },
     {
       id: 'vision-app',
+      number: '04',
       title: 'Vision App — Camera Tracking Automation',
+      category: 'Android / Kotlin',
       year: '2026',
-      category: 'Mobile & Automation',
       summary:
-        'Aplikasi mobile berbasis Kotlin untuk otomasi pelacakan kamera (Camera Tracking Automation) di perangkat Android.',
+        'Aplikasi Android berbasis Kotlin untuk otomasi pelacakan kamera (Camera Tracking Automation).',
       problem:
-        'Kebutuhan pelacakan objek/pergerakan kamera secara otomatis tanpa kontrol manual terus-menerus di perangkat Android.',
-      solution:
-        'Mengimplementasikan alur camera tracking terotomasi secara native menggunakan Kotlin agar responsif dan stabil di perangkat Android.',
-      highlights: [
-        'Dibangun secara native dengan Kotlin untuk akses kamera berperforma tinggi',
-        'Fokus pada pipeline otomasi pelacakan visual secara real-time',
-        'Arsitektur proyek Android yang bersih dan mudah dikembangkan lanjut',
-      ],
-      stack: ['Kotlin', 'Android', 'Camera Tracking', 'Automation'],
+        'Pelacakan kamera secara manual sering tidak konsisten ketika kamera perlu mengikuti pergerakan objek secara terus-menerus.',
+      approach:
+        'Mengimplementasikan otomasi pelacakan kamera secara native di Android menggunakan Kotlin.',
+      proof:
+        'Repositori proyek Android Kotlin dipublikasikan di GitHub untuk pengembangan berkelanjutan.',
+      isSample: true,
+      stack: ['Kotlin', 'Android', 'Camera Tracking'],
       repoUrl: 'https://github.com/azbytex/vision_app',
     },
   ] satisfies ProjectItem[],
   experiences: [
     {
-      role: 'Mahasiswa S1 Sistem Informasi',
-      org: 'Universitas Komputer Indonesia (UNIKOM) · Bandung',
       period: 'Aktif Sekarang',
+      role: 'Mahasiswa S1 Sistem Informasi',
+      org: 'Universitas Komputer Indonesia (UNIKOM), Bandung',
       description:
-        'Menjalani program studi S1 Sistem Informasi dengan fokus pada analisis dan perancangan sistem, pengembangan aplikasi web, basis data, serta pemanfaatan teknologi informasi dalam solusi digital.',
+        'Menjalani studi S1 Sistem Informasi dengan fokus pada analisis sistem, perancangan antarmuka, basis data, dan pengembangan perangkat lunak.',
     },
     {
-      role: 'Developer & Creator (@azbytex)',
-      org: 'Proyek Mandiri & Open Source · GitHub',
       period: '2022 — Sekarang',
+      role: 'Pengembang Proyek Mandiri (@azbytex)',
+      org: 'GitHub',
       description:
-        'Merancang, membangun, dan mempublikasikan berbagai proyek nyata seperti Slonest (PWA & AI), Fotokan PhotoBooth Online (TypeScript), X-Void Hub (Python & Vercel), dan Vision App (Kotlin).',
+        'Membangun dan mempublikasikan proyek web, PWA, serta aplikasi mobile termasuk Slonest, Fotokan PhotoBooth Online, X-Void Hub, dan Vision App.',
     },
     {
-      role: 'Eksplorasi Frontend, Mobile & Backend',
-      org: 'JavaScript, TypeScript, Flutter & Laravel',
       period: 'Berkelanjutan',
+      role: 'Eksplorasi Lintas Platform',
+      org: 'Web, Flutter/Dart, PHP/Laravel, Python',
       description:
-        'Mengembangkan antarmuka modern menggunakan HTML, CSS, JS/TS, React, dan Figma, sekaligus memperdalam pengembangan lintas platform dengan Flutter/Dart serta backend PHP/Laravel dan Python.',
+        'Memperdalam pengembangan frontend berbasis JavaScript/TypeScript serta aplikasi mobile menggunakan Flutter dan Dart.',
     },
   ] satisfies ExperienceItem[],
 };
