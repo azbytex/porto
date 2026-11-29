@@ -74,10 +74,16 @@ export function Hero() {
                 <MapPin size={14} aria-hidden="true" />
                 <span>Bandung, Indonesia</span>
               </span>
-              <span className="caption-icon-item">
+              <a
+                href={portfolioData.profile.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="caption-icon-item caption-link"
+                aria-label="Buka GitHub @azbytex"
+              >
                 <Github size={14} aria-hidden="true" />
                 <span>@{portfolioData.profile.handle}</span>
-              </span>
+              </a>
             </figcaption>
           </m.figure>
         </div>
