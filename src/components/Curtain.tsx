@@ -32,3 +32,4 @@ export function Curtain({ children }: { children: ReactNode }) {
     </m.div>
   );
 }
+

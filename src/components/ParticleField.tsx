@@ -219,3 +219,4 @@ export function ParticleField({ attractor }: ParticleFieldProps) {
 
   return <canvas ref={canvasRef} className="particle-canvas" aria-hidden="true" />;
 }
+
