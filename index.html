@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="id" data-motion="full" data-theme="light">
+<html lang="id" data-motion="full" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#F7F8F5" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#121512" media="(prefers-color-scheme: dark)" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#0A0A0A" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#FAFAFA" media="(prefers-color-scheme: light)" />
     <title>Azka Marta Viqar — Portofolio</title>
     <meta
       name="description"
@@ -22,7 +22,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
       rel="stylesheet"
     />
     <script>
@@ -30,8 +30,12 @@
         var root = document.documentElement;
         try {
           var savedTheme = localStorage.getItem('azka-theme');
-          var sysDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-          root.setAttribute('data-theme', savedTheme === 'dark' || savedTheme === 'light' ? savedTheme : sysDark ? 'dark' : 'light');
+          if (savedTheme === 'dark' || savedTheme === 'light') {
+            root.setAttribute('data-theme', savedTheme);
+          } else {
+            var sysLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+            root.setAttribute('data-theme', sysLight ? 'light' : 'dark');
+          }
 
           var savedMotion = localStorage.getItem('azka-motion');
           if (savedMotion === 'full' || savedMotion === 'lite' || savedMotion === 'none') {
@@ -55,7 +59,7 @@
   </head>
   <body>
     <div id="root"></div>
-    <noscript>Aktifkan JavaScript untuk mengurutkan proyek sesuai kebutuhan. Seluruh proyek dan kontak tetap tersedia.</noscript>
+    <noscript>Aktifkan JavaScript untuk melihat animasi dan pengurutan proyek. Seluruh proyek dan tautan kontak tetap tersedia.</noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

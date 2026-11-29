@@ -1,7 +1,9 @@
-import { Check } from 'lucide-react';
+import { useState } from 'react';
 import { m } from 'motion/react';
 import { portfolioData, RoleId } from '../data/portfolio';
 import { useMotionPrefs } from './MotionProvider';
+import { ParticleField } from './ParticleField';
+import { RoleMatch } from './RoleMatch';
 
 interface HeroProps {
   selectedRole: RoleId | null;
@@ -11,24 +13,30 @@ interface HeroProps {
 
 export function Hero({ selectedRole, onSelectRole, onWriteMessage }: HeroProps) {
   const { motionLevel } = useMotionPrefs();
+  const [attractor, setAttractor] = useState<{ x: number; y: number; pulseId: number } | null>(null);
   const isFull = motionLevel === 'full';
-  const canAnimate = motionLevel !== 'none';
 
-  const activeOption = selectedRole
-    ? portfolioData.roleOptions.find((opt) => opt.id === selectedRole) ?? null
-    : null;
+  function handleRoleChoice(role: RoleId, coords?: { x: number; y: number }) {
+    if (coords) {
+      setAttractor({ x: coords.x, y: coords.y, pulseId: Date.now() });
+    }
+    onSelectRole(role);
+  }
 
   return (
     <section id="top" className="hero-section">
+      {/* M2: 24-40 particle canvas behind text */}
+      <ParticleField attractor={attractor} />
+
       <div className="container hero-inner">
-        {/* M1: Name rises per line from overflow: clip mask (600ms, 80ms stagger) */}
+        {/* M1: Name lines rise from overflow: clip mask (700ms, 90ms stagger) */}
         <h1 className="hero-name">
           <span className="name-mask">
             <m.span
               className="name-line"
               initial={isFull ? { y: '100%' } : false}
               animate={{ y: '0%' }}
-              transition={{ duration: isFull ? 0.6 : 0, ease: [0.16, 1, 0.3, 1] }}
+              transition={{ duration: isFull ? 0.7 : 0, ease: [0.16, 1, 0.3, 1] }}
             >
               {portfolioData.profile.nameLine1}
             </m.span>
@@ -39,8 +47,8 @@ export function Hero({ selectedRole, onSelectRole, onWriteMessage }: HeroProps) 
               initial={isFull ? { y: '100%' } : false}
               animate={{ y: '0%' }}
               transition={{
-                duration: isFull ? 0.6 : 0,
-                delay: isFull ? 0.08 : 0,
+                duration: isFull ? 0.7 : 0,
+                delay: isFull ? 0.09 : 0,
                 ease: [0.16, 1, 0.3, 1],
               }}
             >
@@ -57,64 +65,11 @@ export function Hero({ selectedRole, onSelectRole, onWriteMessage }: HeroProps) 
           </p>
         </div>
 
-        {/* Pemilih kebutuhan (Section 3.1 & 3.2) */}
-        <div className="role-block" data-nsd-interaction="role-match">
-          <fieldset className="role-fieldset">
-            <legend className="role-legend">Saya mencari…</legend>
-            <div className="role-grid">
-              {portfolioData.roleOptions.map((option) => {
-                const checked = selectedRole === option.id;
-                return (
-                  <div key={option.id} className="role-item">
-                    <input
-                      type="radio"
-                      id={`role-${option.id}`}
-                      name="role-need"
-                      value={option.id}
-                      checked={checked}
-                      onChange={() => onSelectRole(option.id)}
-                    />
-                    <label htmlFor={`role-${option.id}`} className="role-label">
-                      {/* M2: Sliding segment indicator */}
-                      {checked && (
-                        <m.span
-                          layoutId="role-segment-bg"
-                          className="role-active-bg"
-                          transition={
-                            canAnimate
-                              ? { type: 'spring', stiffness: 420, damping: 34 }
-                              : { duration: 0 }
-                          }
-                        />
-                      )}
-                      <span>{option.label}</span>
-                      {checked && <Check size={16} aria-hidden="true" />}
-                    </label>
-                  </div>
-                );
-              })}
-            </div>
-          </fieldset>
-
-          <div className="role-result" aria-live="polite">
-            {activeOption ? (
-              <>
-                <p className="role-proof">{activeOption.proofSentence}</p>
-                <button
-                  type="button"
-                  className="btn-primary"
-                  onClick={() => onWriteMessage(activeOption.messageTemplate)}
-                >
-                  Tulis pesan untuk peran ini
-                </button>
-              </>
-            ) : (
-              <p className="role-proof">
-                Pilih satu kebutuhan di atas untuk menyorot proyek yang paling relevan.
-              </p>
-            )}
-          </div>
-        </div>
+        <RoleMatch
+          selectedRole={selectedRole}
+          onSelectRole={handleRoleChoice}
+          onWriteMessage={onWriteMessage}
+        />
       </div>
     </section>
   );

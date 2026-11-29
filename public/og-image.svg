@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
-  <rect width="1200" height="630" fill="#F7F8F5"/>
-  <rect x="56" y="56" width="1088" height="518" rx="14" fill="#EEF0EB" stroke="#D9DDD5" stroke-width="2"/>
-  <text x="104" y="248" fill="#1F241E" font-family="system-ui, -apple-system, sans-serif" font-size="88" font-weight="600" letter-spacing="-2.5">Azka Marta</text>
-  <text x="104" y="344" fill="#1F241E" font-family="system-ui, -apple-system, sans-serif" font-size="88" font-weight="600" letter-spacing="-2.5">Viqar</text>
-  <text x="104" y="428" fill="#4A5148" font-family="system-ui, -apple-system, sans-serif" font-size="28" font-weight="500">S1 Sistem Informasi · UNIKOM Bandung</text>
-  <text x="104" y="486" fill="#2C6A4D" font-family="monospace" font-size="24">github.com/azbytex</text>
+  <rect width="1200" height="630" fill="#0A0A0A"/>
+  <rect x="48" y="48" width="1104" height="534" rx="14" fill="#111111" stroke="#2A2A2A" stroke-width="2"/>
+  <text x="96" y="250" fill="#EDEDED" font-family="system-ui, -apple-system, sans-serif" font-size="92" font-weight="500" letter-spacing="-3">Azka Marta</text>
+  <text x="96" y="348" fill="#EDEDED" font-family="system-ui, -apple-system, sans-serif" font-size="92" font-weight="500" letter-spacing="-3">Viqar</text>
+  <text x="96" y="432" fill="#B8B8B8" font-family="system-ui, -apple-system, sans-serif" font-size="28" font-weight="400">S1 Sistem Informasi · Universitas Komputer Indonesia</text>
+  <text x="96" y="488" fill="#8F8F8F" font-family="monospace" font-size="24">github.com/azbytex</text>
 </svg>

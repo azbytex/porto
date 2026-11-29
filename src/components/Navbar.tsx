@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react';
-import { m } from 'motion/react';
+import { useEffect, useRef, useState } from 'react';
+import { m, useMotionValueEvent, useScroll } from 'motion/react';
 import { portfolioData } from '../data/portfolio';
 import { useMotionPrefs } from './MotionProvider';
 
@@ -11,8 +11,26 @@ const navItems = [
 
 export function Navbar() {
   const { motionLevel, theme, toggleTheme } = useMotionPrefs();
+  const { scrollY } = useScroll();
+  const [hidden, setHidden] = useState(false);
   const [activeId, setActiveId] = useState('proyek');
   const [menuOpen, setMenuOpen] = useState(false);
+  const lastY = useRef(0);
+
+  // M10: Hide on scroll down, appear on scroll up
+  useMotionValueEvent(scrollY, 'change', (latest) => {
+    if (menuOpen || motionLevel === 'none') {
+      setHidden(false);
+      lastY.current = latest;
+      return;
+    }
+    if (latest > 120 && latest > lastY.current + 6) {
+      setHidden(true);
+    } else if (latest < lastY.current - 6 || latest <= 80) {
+      setHidden(false);
+    }
+    lastY.current = latest;
+  });
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -35,14 +53,14 @@ export function Navbar() {
   }, []);
 
   return (
-    <header className="site-header">
+    <header className={`site-header ${hidden ? 'is-hidden' : ''}`}>
       <div className="container header-inner">
         <a href="#top" className="site-brand">
           {portfolioData.profile.handle}
         </a>
 
         <div className="header-right">
-          {/* Desktop 3 inline links + M5 sliding active indicator */}
+          {/* Desktop 3 inline links + M10 sliding active indicator */}
           <nav className="nav-inline" aria-label="Navigasi utama">
             {navItems.map((item) => {
               const isActive = activeId === item.id;
@@ -71,12 +89,12 @@ export function Navbar() {
             })}
           </nav>
 
-          {/* M8 Theme toggle */}
+          {/* M12 Theme toggle */}
           <button type="button" className="theme-toggle-btn" onClick={toggleTheme}>
-            {theme === 'light' ? 'Gelap' : 'Terang'}
+            {theme === 'dark' ? 'Terang' : 'Gelap'}
           </button>
 
-          {/* M5 Mobile menu <-> X */}
+          {/* M10 Mobile menu <-> X */}
           <button
             type="button"
             className="menu-btn"

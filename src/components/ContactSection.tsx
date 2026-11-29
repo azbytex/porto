@@ -1,8 +1,7 @@
 import { FormEvent, useEffect, useState } from 'react';
-import { AlertCircle } from 'lucide-react';
-import { m } from 'motion/react';
+import { AlertTriangle, Check } from 'lucide-react';
 import { portfolioData } from '../data/portfolio';
-import { useMotionPrefs } from './MotionProvider';
+import { MagneticButton, SectionHeading } from './AnimatedMotionPrimitives';
 
 interface ContactSectionProps {
   prefilledMessage: string;
@@ -17,7 +16,6 @@ interface FieldErrors {
 type SendStage = 'idle' | 'sending' | 'sent';
 
 export function ContactSection({ prefilledMessage }: ContactSectionProps) {
-  const { motionLevel } = useMotionPrefs();
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [message, setMessage] = useState(prefilledMessage);
@@ -37,13 +35,13 @@ export function ContactSection({ prefilledMessage }: ContactSectionProps) {
   function validate(): FieldErrors {
     const next: FieldErrors = {};
     if (name.trim().length < 2) {
-      next.name = 'Isi nama Anda (minimal 2 karakter).';
+      next.name = 'Galat: isi nama Anda (minimal 2 karakter).';
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
-      next.email = 'Masukkan alamat email yang valid.';
+      next.email = 'Galat: masukkan alamat email yang valid.';
     }
     if (message.trim().length < 10) {
-      next.message = 'Tulis pesan minimal 10 karakter.';
+      next.message = 'Galat: tulis pesan minimal 10 karakter.';
     }
     return next;
   }
@@ -95,34 +93,26 @@ export function ContactSection({ prefilledMessage }: ContactSectionProps) {
         setSendStage('idle');
         setFeedback({
           type: 'error',
-          text: `Pesan belum terkirim. Tulis langsung ke ${portfolioData.profile.email}.`,
+          text: `Galat: pesan belum terkirim. Tulis langsung ke ${portfolioData.profile.email}.`,
         });
       }
     } catch {
       setSendStage('idle');
       setFeedback({
         type: 'error',
-        text: `Pesan belum terkirim. Tulis langsung ke ${portfolioData.profile.email}.`,
+        text: `Galat: pesan belum terkirim. Tulis langsung ke ${portfolioData.profile.email}.`,
       });
     }
   }
 
-  const canReveal = motionLevel !== 'none';
-
   return (
-    <m.section
+    <section
       id="kontak"
-      className="page-section contact-section"
+      className="dark-section contact-section"
       aria-labelledby="kontak-heading"
-      initial={canReveal ? { opacity: 0, y: 12 } : false}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-40px' }}
-      transition={{ duration: canReveal ? 0.4 : 0, ease: [0.2, 0, 0, 1] }}
     >
       <div className="container">
-        <h2 id="kontak-heading" className="section-heading">
-          Hubungi saya.
-        </h2>
+        <SectionHeading id="kontak-heading" text="Hubungi saya." />
 
         <div className="contact-wrap">
           <form className="contact-form" onSubmit={handleSubmit} noValidate>
@@ -141,7 +131,7 @@ export function ContactSection({ prefilledMessage }: ContactSectionProps) {
               />
               {errors.name && (
                 <p id="error-name" className="field-error">
-                  <AlertCircle size={15} aria-hidden="true" />
+                  <AlertTriangle size={15} aria-hidden="true" />
                   <span>{errors.name}</span>
                 </p>
               )}
@@ -163,7 +153,7 @@ export function ContactSection({ prefilledMessage }: ContactSectionProps) {
               />
               {errors.email && (
                 <p id="error-email" className="field-error">
-                  <AlertCircle size={15} aria-hidden="true" />
+                  <AlertTriangle size={15} aria-hidden="true" />
                   <span>{errors.email}</span>
                 </p>
               )}
@@ -183,18 +173,20 @@ export function ContactSection({ prefilledMessage }: ContactSectionProps) {
               />
               {errors.message && (
                 <p id="error-message" className="field-error">
-                  <AlertCircle size={15} aria-hidden="true" />
+                  <AlertTriangle size={15} aria-hidden="true" />
                   <span>{errors.message}</span>
                 </p>
               )}
             </div>
 
             {feedback && (
-              <div
-                className={`form-feedback ${feedback.type === 'error' ? 'is-error' : 'is-success'}`}
-                role="status"
-              >
-                {feedback.text}{' '}
+              <div className="form-feedback" role="status">
+                {feedback.type === 'error' ? (
+                  <AlertTriangle size={16} aria-hidden="true" />
+                ) : (
+                  <Check size={16} aria-hidden="true" />
+                )}
+                <span>{feedback.text}</span>
                 {feedback.type === 'error' && (
                   <a href={mailtoHref}>Buka email dengan pesan ini</a>
                 )}
@@ -202,21 +194,21 @@ export function ContactSection({ prefilledMessage }: ContactSectionProps) {
             )}
 
             <div className="form-actions">
-              {/* M6: label -> spinner -> drawn SVG checkmark */}
-              <button
+              {/* M9 magnetic + M11 label -> spinner -> drawn SVG checkmark */}
+              <MagneticButton
                 type="submit"
-                className="btn-primary m6-btn"
+                className="btn-primary m11-btn"
                 disabled={sendStage === 'sending'}
               >
                 {sendStage === 'sending' && (
                   <>
-                    <span className="m6-spinner" aria-hidden="true" />
+                    <span className="m11-spinner" aria-hidden="true" />
                     <span>Mengirim…</span>
                   </>
                 )}
                 {sendStage === 'sent' && (
                   <>
-                    <svg className="m6-check" width="18" height="18" viewBox="0 0 20 20" fill="none">
+                    <svg className="m11-check" width="18" height="18" viewBox="0 0 20 20" fill="none">
                       <path
                         d="M4 10.5L8.2 14.5L16 6"
                         stroke="currentColor"
@@ -229,7 +221,7 @@ export function ContactSection({ prefilledMessage }: ContactSectionProps) {
                   </>
                 )}
                 {sendStage === 'idle' && <span>Kirim pesan</span>}
-              </button>
+              </MagneticButton>
 
               <button type="button" className="btn-text" onClick={handleCopyEmail}>
                 {copiedEmail ? 'Email disalin' : 'Salin email'}
@@ -260,6 +252,6 @@ export function ContactSection({ prefilledMessage }: ContactSectionProps) {
           </div>
         </div>
       </div>
-    </m.section>
+    </section>
   );
 }

@@ -39,13 +39,18 @@ export const portfolioData = {
     nameLine1: 'Azka Marta',
     nameLine2: 'Viqar',
     handle: 'azbytex',
+    university: 'Universitas Komputer Indonesia (UNIKOM)',
+    major: 'S1 Sistem Informasi',
+    location: 'Bandung, Indonesia',
     pitch:
       'Mahasiswa S1 Sistem Informasi di UNIKOM Bandung yang membangun aplikasi web, PWA, dan otomasi perangkat lunak.',
     bio: 'Saya mengerjakan produk dari perancangan antarmuka hingga integrasi data dengan JavaScript, TypeScript, React, Flutter/Dart, PHP/Laravel, Python, dan Kotlin.',
-    statusProposal: 'Usulan status: terbuka untuk magang atau kolaborasi proyek di Bandung maupun remote.',
+    statusProposal:
+      'Usulan status: terbuka untuk peluang magang atau proyek web di Bandung maupun remote.',
     email: 'azkamv4@gmail.com',
     githubHandle: 'github.com/azbytex',
     githubUrl: 'https://github.com/azbytex',
+    githubReposUrl: 'https://github.com/azbytex?tab=repositories',
     instagramHandle: 'instagram.com/zkaraa___',
     instagramUrl: 'https://instagram.com/zkaraa___',
   },
@@ -178,6 +183,11 @@ export const portfolioData = {
       repoUrl: 'https://github.com/azbytex/vision_app',
     },
   ] satisfies ProjectItem[],
+  otherRepos: [
+    { name: 'Education-Website-Mesozoic', url: 'https://github.com/azbytex/Education-Website-Mesozoic' },
+    { name: 'telurasin', url: 'https://github.com/azbytex/telurasin' },
+    { name: 'cherry-update', url: 'https://github.com/azbytex/cherry-update' },
+  ],
   experiences: [
     {
       period: 'Aktif Sekarang',
@@ -189,7 +199,7 @@ export const portfolioData = {
     {
       period: '2022 — Sekarang',
       role: 'Pengembang Proyek Mandiri (@azbytex)',
-      org: 'GitHub',
+      org: 'GitHub · 9 Repositori Publik',
       description:
         'Membangun dan mempublikasikan proyek web, PWA, serta aplikasi mobile termasuk Slonest, Fotokan PhotoBooth Online, X-Void Hub, dan Vision App.',
     },
@@ -198,7 +208,7 @@ export const portfolioData = {
       role: 'Eksplorasi Lintas Platform',
       org: 'Web, Flutter/Dart, PHP/Laravel, Python',
       description:
-        'Memperdalam pengembangan frontend berbasis JavaScript/TypeScript serta aplikasi mobile menggunakan Flutter dan Dart.',
+        'Memperdalam pengembangan frontend berbasis JavaScript/TypeScript serta aplikasi mobile menggunakan Flutter, Dart, dan Kotlin.',
     },
   ] satisfies ExperienceItem[],
 };

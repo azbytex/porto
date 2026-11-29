@@ -2,13 +2,14 @@ import { createContext, MouseEvent, ReactNode, useContext, useEffect, useState }
 import { domAnimation, LazyMotion, MotionConfig } from 'motion/react';
 
 export type MotionLevel = 'full' | 'lite' | 'none';
-export type ThemeMode = 'light' | 'dark';
+export type ThemeMode = 'dark' | 'light';
 
 interface MotionContextValue {
   motionLevel: MotionLevel;
   setMotionLevel: (level: MotionLevel) => void;
   theme: ThemeMode;
   toggleTheme: (e: MouseEvent<HTMLButtonElement>) => void;
+  supportsFinePointer: boolean;
 }
 
 const MotionContext = createContext<MotionContextValue | null>(null);
@@ -21,14 +22,23 @@ function readInitialMotion(): MotionLevel {
 }
 
 function readInitialTheme(): ThemeMode {
-  if (typeof document === 'undefined') return 'light';
+  if (typeof document === 'undefined') return 'dark';
   const attr = document.documentElement.getAttribute('data-theme');
-  return attr === 'dark' ? 'dark' : 'light';
+  return attr === 'light' ? 'light' : 'dark';
 }
 
 export function MotionProvider({ children }: { children: ReactNode }) {
   const [motionLevel, setMotionLevelState] = useState<MotionLevel>(readInitialMotion);
   const [theme, setTheme] = useState<ThemeMode>(readInitialTheme);
+  const [supportsFinePointer, setSupportsFinePointer] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia('(hover: hover) and (pointer: fine)');
+    setSupportsFinePointer(mq.matches);
+    const onChange = (e: MediaQueryListEvent) => setSupportsFinePointer(e.matches);
+    mq.addEventListener?.('change', onChange);
+    return () => mq.removeEventListener?.('change', onChange);
+  }, []);
 
   useEffect(() => {
     document.documentElement.setAttribute('data-motion', motionLevel);
@@ -38,7 +48,6 @@ export function MotionProvider({ children }: { children: ReactNode }) {
     document.documentElement.setAttribute('data-theme', theme);
   }, [theme]);
 
-  // Frame test (20 rAF frames > 24ms -> lite) & LoAF downgrade
   useEffect(() => {
     if (motionLevel !== 'full') return;
     try {
@@ -102,9 +111,9 @@ export function MotionProvider({ children }: { children: ReactNode }) {
     }
   }
 
-  // M8: Soft theme switch (circular View Transition when supported in full mode)
+  // M12: Circular View Transition theme toggle
   function toggleTheme(e: MouseEvent<HTMLButtonElement>) {
-    const nextTheme: ThemeMode = theme === 'light' ? 'dark' : 'light';
+    const nextTheme: ThemeMode = theme === 'dark' ? 'light' : 'dark';
     const apply = () => {
       setTheme(nextTheme);
       try {
@@ -118,7 +127,7 @@ export function MotionProvider({ children }: { children: ReactNode }) {
       startViewTransition?: (cb: () => void) => { ready: Promise<void> };
     };
 
-    if (motionLevel === 'full' && typeof doc.startViewTransition === 'function') {
+    if (motionLevel !== 'none' && typeof doc.startViewTransition === 'function') {
       const rect = e.currentTarget.getBoundingClientRect();
       const x = rect.left + rect.width / 2;
       const y = rect.top + rect.height / 2;
@@ -138,7 +147,7 @@ export function MotionProvider({ children }: { children: ReactNode }) {
               ],
             },
             {
-              duration: 320,
+              duration: 360,
               easing: 'cubic-bezier(0.2, 0, 0, 1)',
               pseudoElement: '::view-transition-new(root)',
             }
@@ -151,7 +160,9 @@ export function MotionProvider({ children }: { children: ReactNode }) {
   }
 
   return (
-    <MotionContext.Provider value={{ motionLevel, setMotionLevel, theme, toggleTheme }}>
+    <MotionContext.Provider
+      value={{ motionLevel, setMotionLevel, theme, toggleTheme, supportsFinePointer }}
+    >
       <LazyMotion features={domAnimation}>
         <MotionConfig reducedMotion={motionLevel === 'none' ? 'always' : 'user'}>
           {children}
