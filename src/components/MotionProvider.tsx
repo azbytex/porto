@@ -9,7 +9,6 @@ interface MotionContextValue {
   setMotionLevel: (level: MotionLevel) => void;
   theme: ThemeMode;
   toggleTheme: (e: MouseEvent<HTMLButtonElement>) => void;
-  supportsFinePointer: boolean;
 }
 
 const MotionContext = createContext<MotionContextValue | null>(null);
@@ -30,15 +29,6 @@ function readInitialTheme(): ThemeMode {
 export function MotionProvider({ children }: { children: ReactNode }) {
   const [motionLevel, setMotionLevelState] = useState<MotionLevel>(readInitialMotion);
   const [theme, setTheme] = useState<ThemeMode>(readInitialTheme);
-  const [supportsFinePointer, setSupportsFinePointer] = useState(false);
-
-  useEffect(() => {
-    const mq = window.matchMedia('(hover: hover) and (pointer: fine)');
-    setSupportsFinePointer(mq.matches);
-    const onChange = (e: MediaQueryListEvent) => setSupportsFinePointer(e.matches);
-    mq.addEventListener?.('change', onChange);
-    return () => mq.removeEventListener?.('change', onChange);
-  }, []);
 
   useEffect(() => {
     document.documentElement.setAttribute('data-motion', motionLevel);
@@ -46,21 +36,15 @@ export function MotionProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
-    const metaLight = document.querySelector('meta[name="theme-color"][media*="light"]');
-    const metaDark = document.querySelector('meta[name="theme-color"][media*="dark"]');
-    if (metaLight && metaDark) {
-      metaLight.setAttribute('content', '#F5F8F2');
-      metaDark.setAttribute('content', '#191C16');
-    }
   }, [theme]);
 
-  // Frame-rate test (20 rAF frames after paint; avg > 24ms -> lite) & LoAF downgrade
+  // Frame test (20 rAF frames > 24ms -> lite) & LoAF downgrade
   useEffect(() => {
     if (motionLevel !== 'full') return;
     try {
       if (localStorage.getItem('azka-motion')) return;
     } catch {
-      // ignore storage failure
+      // ignore storage errors
     }
 
     let frameCount = 0;
@@ -76,11 +60,8 @@ export function MotionProvider({ children }: { children: ReactNode }) {
       frameCount += 1;
       if (frameCount <= 20) {
         rafId = requestAnimationFrame(tick);
-      } else {
-        const avg = totalDelta / 20;
-        if (avg > 24) {
-          setMotionLevelState('lite');
-        }
+      } else if (totalDelta / 20 > 24) {
+        setMotionLevelState('lite');
       }
     };
     rafId = requestAnimationFrame(tick);
@@ -92,9 +73,7 @@ export function MotionProvider({ children }: { children: ReactNode }) {
         observer = new PerformanceObserver((list) => {
           const now = performance.now();
           for (const entry of list.getEntries()) {
-            if (entry.duration > 100) {
-              slowEvents.push(now);
-            }
+            if (entry.duration > 100) slowEvents.push(now);
           }
           slowEvents = slowEvents.filter((t) => now - t <= 5000);
           if (slowEvents.length > 3) {
@@ -104,7 +83,7 @@ export function MotionProvider({ children }: { children: ReactNode }) {
         });
         observer.observe({ type: 'long-animation-frame', buffered: false });
       } catch {
-        // long-animation-frame not supported in this browser
+        // ignore unsupported observer
       }
     }
 
@@ -123,7 +102,7 @@ export function MotionProvider({ children }: { children: ReactNode }) {
     }
   }
 
-  // M8: Circular View Transition theme toggle from button origin
+  // M8: Soft theme switch (circular View Transition when supported in full mode)
   function toggleTheme(e: MouseEvent<HTMLButtonElement>) {
     const nextTheme: ThemeMode = theme === 'light' ? 'dark' : 'light';
     const apply = () => {
@@ -159,7 +138,7 @@ export function MotionProvider({ children }: { children: ReactNode }) {
               ],
             },
             {
-              duration: 420,
+              duration: 320,
               easing: 'cubic-bezier(0.2, 0, 0, 1)',
               pseudoElement: '::view-transition-new(root)',
             }
@@ -171,14 +150,12 @@ export function MotionProvider({ children }: { children: ReactNode }) {
     }
   }
 
-  const reducedMotion = motionLevel === 'none' ? 'always' : 'user';
-
   return (
-    <MotionContext.Provider
-      value={{ motionLevel, setMotionLevel, theme, toggleTheme, supportsFinePointer }}
-    >
+    <MotionContext.Provider value={{ motionLevel, setMotionLevel, theme, toggleTheme }}>
       <LazyMotion features={domAnimation}>
-        <MotionConfig reducedMotion={reducedMotion}>{children}</MotionConfig>
+        <MotionConfig reducedMotion={motionLevel === 'none' ? 'always' : 'user'}>
+          {children}
+        </MotionConfig>
       </LazyMotion>
     </MotionContext.Provider>
   );
@@ -189,4 +166,3 @@ export function useMotionPrefs() {
   if (!ctx) throw new Error('useMotionPrefs must be used within MotionProvider');
   return ctx;
 }
-
