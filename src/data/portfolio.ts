@@ -45,8 +45,8 @@ export const portfolioData = {
     pitch:
       'Mahasiswa S1 Sistem Informasi di UNIKOM Bandung yang membangun aplikasi web, PWA, dan otomasi perangkat lunak.',
     bio: 'Saya mengerjakan produk dari perancangan antarmuka hingga integrasi data dengan JavaScript, TypeScript, React, Flutter/Dart, PHP/Laravel, Python, dan Kotlin.',
-    statusProposal:
-      'Usulan status: terbuka untuk peluang magang atau proyek web di Bandung maupun remote.',
+    bioExtended:
+      'Berpegang pada prinsip "everyone has a chance", saya terbiasa mengubah ide menjadi produk nyata yang bisa langsung dicoba—mulai dari perancangan UI di Figma, pengembangan frontend responsif, sinkronisasi real-time lewat Socket.IO, hingga eksplorasi computer vision dan aplikasi Android native. Di luar perkuliahan, saya aktif merawat berbagai eksperimen dan proyek open-source di GitHub.',
     email: 'azkamv4@gmail.com',
     githubHandle: 'github.com/azbytex',
     githubUrl: 'https://github.com/azbytex',

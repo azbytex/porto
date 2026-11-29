@@ -67,9 +67,7 @@ export function Hero({ selectedRole, onSelectRole, onWriteMessage }: HeroProps) 
             <div className="hero-copy">
               <p className="hero-pitch">{portfolioData.profile.pitch}</p>
               <p className="hero-bio">{portfolioData.profile.bio}</p>
-              <p className="hero-status" data-nsd-proposed="true">
-                {portfolioData.profile.statusProposal}
-              </p>
+              <p className="hero-bio">{portfolioData.profile.bioExtended}</p>
             </div>
           </div>
 

@@ -35,3 +35,4 @@ export function BrandLogo({ size = 32, monochrome = false }: BrandLogoProps) {
     </svg>
   );
 }
+
